@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f5e9d0">
-<meta name="description" content="Home baking recipes, less sweet, with strong coffee. Baked in an OTG.">
+<meta name="description" content="Home baking recipes: less sweet, strong coffee, never bitter. OTG recipes for home and microwave recipes for the dorm.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='4' fill='%23ffd45c' stroke='%231a1410' stroke-width='3'/%3E%3Crect x='9' y='12' width='14' height='10' fill='%231a1410'/%3E%3C/svg%3E">
 <title>Baking</title>
 <style>
 /* Same cream neobrutalist tokens as the recipe cards. System fonts only. Light and dark. The page is the only scroller. */
@@ -13,7 +14,7 @@
   --paper: #f5e9d0; --panel: #fffaf0; --tint: #ecdcb8;
   --ink: #1a1410; --muted: #4f4439; --line: #1a1410;
   --accent: #ff9f45; --accent-2: #ffd45c; --on-accent: #1a1410;
-  --bd: 3px solid var(--line); --sh: 6px 6px 0 var(--line);
+  --bd: 3px solid var(--line); --sh: 6px 6px 0 var(--line); --sh-sm: 3px 3px 0 var(--line);
   --r: 6px;
   --disp: ui-sans-serif, "Helvetica Neue", "Adwaita Sans", "Segoe UI", Arial, sans-serif;
   --mono: ui-monospace, "JetBrains Mono", "DejaVu Sans Mono", Consolas, monospace;
@@ -32,175 +33,244 @@
 }
 @supports (corner-shape: squircle) { :root { --r: 10px; } * { corner-shape: squircle; } }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 var(--disp); overflow-wrap: anywhere; }
-h1, p, ul { margin: 0; }
-h1 { text-wrap: balance; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.55 var(--disp); overflow-wrap: anywhere; }
+h1, h2, p, ul { margin: 0; }
+h1, h2 { text-wrap: balance; }
 p { text-wrap: pretty; }
+button, input { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-.wrap { width: min(1000px, 100% - 32px); margin: 0 auto; padding: 32px 0 64px; display: grid; gap: 28px; }
-.hero { display: grid; gap: 14px; background: var(--accent-2); color: #1a1410; border: var(--bd); box-shadow: var(--sh); border-radius: var(--r); padding: 24px; }
-.eyebrow { font: 800 .74rem/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
-h1 { font: 900 clamp(2.4rem, 9vw, 4.6rem)/1 var(--disp); letter-spacing: -.03em; text-transform: uppercase; }
+[hidden] { display: none !important; }
+.skip { position: absolute; left: 16px; top: -60px; background: var(--ink); color: var(--paper); padding: 10px 14px; border-radius: var(--r); z-index: 1; }
+.skip:focus { top: 12px; }
+.wrap { width: min(1100px, 100% - 32px); margin: 0 auto; padding: 28px 0 64px; display: grid; gap: 24px; }
+
+/* Header */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 12px 20px; background: var(--accent-2); color: #1a1410;
+  border: var(--bd); box-shadow: var(--sh); border-radius: var(--r); padding: 22px 24px; }
+.eyebrow { grid-column: 1 / -1; font: 800 .74rem/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+h1 { font: 900 clamp(2.2rem, 7vw, 3.8rem)/1 var(--disp); letter-spacing: -.03em; text-transform: uppercase; }
 h1 em { font-style: normal; background: #1a1410; color: var(--accent-2); padding: 0 .15em; }
-.lede { max-width: 60ch; font-weight: 500; }
-.bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+.lede { grid-column: 1; max-width: 62ch; font-weight: 500; }
+.hero .btn { grid-column: 2; grid-row: 2 / span 2; align-self: end; }
 .btn { min-height: 44px; padding: 8px 16px; border: 3px solid #1a1410; border-radius: var(--r); background: #fffaf0; color: #1a1410; box-shadow: 3px 3px 0 #1a1410;
-  font: 800 .9rem/1.2 var(--disp); cursor: pointer; transition: transform 90ms ease-out, box-shadow 90ms ease-out; }
+  font: 800 .9rem/1.2 var(--disp); cursor: pointer; white-space: nowrap; transition: transform 90ms ease-out, box-shadow 90ms ease-out; }
 .btn:active { transform: translate(3px, 3px); box-shadow: 0 0 0 #1a1410; }
-.list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 22px; }
-.recipe { display: grid; align-content: start; gap: 10px; height: 100%; padding: 20px; color: var(--ink); text-decoration: none;
-  background: var(--panel); border: var(--bd); box-shadow: var(--sh); border-radius: var(--r);
-  transition: transform 120ms ease-out, box-shadow 120ms ease-out, background-color 120ms ease-out; }
-.recipe:hover { background: var(--tint); transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--line); }
-.recipe:active { transform: translate(4px, 4px); box-shadow: 2px 2px 0 var(--line); }
-.tags { display: flex; gap: 6px; }
-.tag { font: 800 .68rem/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; background: var(--ink); color: var(--paper); border-radius: var(--r); padding: 5px 7px; }
-.tag.mw { background: var(--accent-2); color: #1a1410; border: 2px solid var(--line); padding: 3px 6px; }
-.tag.ver { background: var(--accent); color: var(--on-accent); border: 2px solid var(--line); padding: 3px 6px; }
-.r-title { font: 900 1.45rem/1.1 var(--disp); letter-spacing: -.01em; text-transform: uppercase; text-wrap: balance; }
-.r-desc { color: var(--muted); font-weight: 500; text-wrap: pretty; }
-.r-status { justify-self: start; font: 800 .7rem/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; border: 2px solid var(--line); border-radius: var(--r); padding: 6px 8px; }
+@media (max-width: 620px) { .hero { grid-template-columns: minmax(0, 1fr); } .hero .btn { grid-column: 1; grid-row: auto; justify-self: start; } }
+
+/* Finder: search and filters */
+.finder { display: grid; gap: 14px; background: var(--panel); border: var(--bd); box-shadow: var(--sh); border-radius: var(--r); padding: 18px 20px; }
+.search { display: grid; gap: 6px; }
+.label { font: 800 .7rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.search input { width: 100%; min-height: 48px; padding: 10px 14px; border: var(--bd); border-radius: var(--r); background: var(--paper); font-weight: 600; }
+.search input::placeholder { color: var(--muted); font-weight: 500; }
+.filters { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 14px; align-items: center; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { min-height: 44px; padding: 6px 12px; border: 2px solid var(--line); border-radius: var(--r); background: var(--panel); cursor: pointer;
+  font-weight: 700; font-size: .9rem; transition: background-color 90ms ease-out, transform 90ms ease-out; }
+.chip:hover { background: var(--tint); }
+.chip:active { transform: translate(1px, 1px); }
+.chip[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); box-shadow: var(--sh-sm); }
+.chip .n { font: 800 .75rem/1 var(--mono); font-variant-numeric: tabular-nums; opacity: .75; margin-left: 2px; }
+.chip[disabled] { opacity: .45; cursor: default; }
+.result { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; border-top: 2px dashed var(--muted); padding-top: 12px; }
+.result p { font: 800 .82rem/1.3 var(--mono); font-variant-numeric: tabular-nums; }
+.linkbtn { min-height: 44px; padding: 0 4px; border: 0; background: none; text-decoration: underline 2px; text-underline-offset: 3px; font-weight: 700; cursor: pointer; }
+@media (max-width: 620px) { .filters { grid-template-columns: minmax(0, 1fr); gap: 6px; } .filters .chips { margin-bottom: 8px; } #hint { display: none; } }
+
+/* Sections and compact rows */
+main { display: grid; gap: 22px; }
+.cat summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; margin-bottom: 12px; }
+.cat summary::-webkit-details-marker { display: none; }
+.cat summary::after { content: "+"; display: grid; place-items: center; width: 36px; height: 36px; flex: none; border: var(--bd); border-radius: var(--r);
+  font: 900 1.3rem/1 var(--mono); background: var(--panel); box-shadow: var(--sh-sm); }
+.cat[open] summary::after { content: "\2212"; }
+.cat h2 { font: 900 1.5rem/1.1 var(--disp); letter-spacing: -.02em; text-transform: uppercase; display: flex; align-items: center; gap: 10px; }
+.cat:not([open]) { border-bottom: 2px dashed var(--muted); padding-bottom: 6px; }
+.count { font: 800 .8rem/1 var(--mono); font-variant-numeric: tabular-nums; background: var(--ink); color: var(--paper); border-radius: var(--r); padding: 5px 8px; }
+.rows { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 14px; }
+.row a { display: grid; gap: 6px; height: 100%; padding: 14px 16px; color: var(--ink); text-decoration: none; background: var(--panel);
+  border: var(--bd); border-radius: var(--r); box-shadow: var(--sh-sm); transition: transform 90ms ease-out, box-shadow 90ms ease-out, background-color 90ms ease-out; }
+.row a:hover { background: var(--tint); transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--line); }
+.row a:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--line); }
+.r-title { font: 900 1.12rem/1.15 var(--disp); text-transform: uppercase; letter-spacing: -.01em; text-wrap: balance; }
+.r-desc { color: var(--muted); font-size: .92rem; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; align-self: end; margin-top: 2px; }
+.tag { font: 800 .66rem/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; background: var(--ink); color: var(--paper); border-radius: var(--r); padding: 5px 7px; }
+.tag.mw { background: var(--accent-2); color: #1a1410; }
+.tag.ver { background: var(--accent); color: var(--on-accent); }
+.tag.soft { background: transparent; color: var(--muted); border: 2px solid var(--muted); padding: 3px 5px; }
+.empty { display: grid; gap: 10px; justify-items: start; background: var(--panel); border: var(--bd); border-radius: var(--r); padding: 22px; }
+.empty b { font: 900 1.3rem/1.2 var(--disp); text-transform: uppercase; }
 footer { border-top: var(--bd); padding-top: 14px; font: .78rem/1.6 var(--mono); color: var(--muted); }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } .recipe:hover { transform: none; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } html { scroll-behavior: auto; } .row a:hover { transform: none; } }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to recipes</a>
 <div class="wrap">
 <header class="hero">
   <p class="eyebrow">19 recipes · newest version of each</p>
   <h1>Home <em>baking</em></h1>
-  <p class="lede">Less sweet, with strong coffee that is never bitter. Home recipes for an OTG, an 8 × 8 inch pan and a kitchen scale, plus microwave recipes for the dorm.</p>
-  <div class="bar"><button type="button" class="btn" id="theme">Theme: auto</button></div>
+  <p class="lede">Less sweet, with strong coffee that is never bitter. Home recipes for an OTG and a kitchen scale, plus microwave recipes for the dorm.</p>
+  <button type="button" class="btn" id="theme">Theme: auto</button>
 </header>
-<main>
-  <ul class="list">
-    <li><a class="recipe" href="eggless/banoffee-pie/index.html">
-      <span class="tags"><span class="tag">Eggless</span><span class="tag ver">v1</span></span>
-      <span class="r-title">Banoffee Pie</span>
-      <span class="r-desc">No-bake, less sweet banoffee pie in an 8x8 pan, with salted caramel and coffee whipped cream.</span>
-      <span class="r-status">Untested · not made yet</span>
-    </a></li>
-    <li><a class="recipe" href="eggless/coffee-brownies/index.html">
-      <span class="tags"><span class="tag">Eggless</span><span class="tag ver">v3</span></span>
-      <span class="r-title">Eggless Coffee Brownies</span>
-      <span class="r-desc">Dry, crisp-edged, less sweet eggless coffee brownies for an 8x8 pan, baked in an OTG.</span>
-      <span class="r-status">Untested · not baked yet</span>
-    </a></li>
-    <li><a class="recipe" href="eggless/coffee-blondies/index.html">
-      <span class="tags"><span class="tag">Eggless</span><span class="tag ver">v1</span></span>
-      <span class="r-title">Eggless Coffee Blondies</span>
-      <span class="r-desc">Dense, fudgy, less sweet eggless brown-butter coffee blondies for an 8x8 pan, baked in an OTG.</span>
-      <span class="r-status">Untested · not baked yet</span>
-    </a></li>
-    <li><a class="recipe" href="eggless/coffee-cookies/index.html">
-      <span class="tags"><span class="tag">Eggless</span><span class="tag ver">v1</span></span>
-      <span class="r-title">Eggless Coffee Cookies</span>
-      <span class="r-desc">Chewy, less sweet eggless coffee chocolate-chunk cookies, baked in an OTG.</span>
-      <span class="r-status">Untested · not baked yet</span>
-    </a></li>
-    <li><a class="recipe" href="eggless/coffee-pancakes/index.html">
-      <span class="tags"><span class="tag">Eggless</span><span class="tag ver">v1</span></span>
-      <span class="r-title">Eggless Coffee Dahi Pancakes</span>
-      <span class="r-desc">Soft, less sweet eggless coffee pancakes made with dahi, cooked on a tawa.</span>
-      <span class="r-status">Untested · not made yet</span>
-    </a></li>
-    <li><a class="recipe" href="eggless/mocha-sponge/index.html">
-      <span class="tags"><span class="tag">Eggless</span><span class="tag ver">v1</span></span>
-      <span class="r-title">Eggless Mocha Sponge</span>
-      <span class="r-desc">Soft, less sweet eggless mocha sponge for an 8x8 pan. No eggs, no dahi. Milk, vinegar and baking soda give the rise.</span>
-      <span class="r-status">Untested · not baked yet</span>
-    </a></li>
-    <li><a class="recipe" href="eggless/mocha-truffles/index.html">
-      <span class="tags"><span class="tag">Eggless</span><span class="tag ver">v1</span></span>
-      <span class="r-title">Mocha Truffles</span>
-      <span class="r-desc">Less sweet, strong coffee chocolate truffles. No oven, no eggs, no added sugar.</span>
-      <span class="r-status">Untested · not baked yet</span>
-    </a></li>
-    <li><a class="recipe" href="eggs/coffee-biscotti/index.html">
-      <span class="tags"><span class="tag">Eggs</span><span class="tag ver">v1</span></span>
-      <span class="r-title">Coffee Biscotti</span>
-      <span class="r-desc">Dry, crisp, less sweet coffee and almond biscotti, baked twice in an OTG.</span>
-      <span class="r-status">Untested · not made yet</span>
-    </a></li>
-    <li><a class="recipe" href="eggs/coffee-blondies/index.html">
-      <span class="tags"><span class="tag">Eggs</span><span class="tag ver">v1</span></span>
-      <span class="r-title">Coffee Blondies</span>
-      <span class="r-desc">Dense, fudgy, less sweet brown-butter coffee blondies with eggs for an 8x8 pan.</span>
-      <span class="r-status">Untested · not baked yet</span>
-    </a></li>
-    <li><a class="recipe" href="eggs/coffee-brownies/index.html">
-      <span class="tags"><span class="tag">Eggs</span><span class="tag ver">v1</span></span>
-      <span class="r-title">Coffee Brownies</span>
-      <span class="r-desc">Fudgy, less sweet coffee brownies with eggs for an 8x8 pan, baked in an OTG.</span>
-      <span class="r-status">Untested · not baked yet</span>
-    </a></li>
-    <li><a class="recipe" href="eggs/coffee-cookies/index.html">
-      <span class="tags"><span class="tag">Eggs</span><span class="tag ver">v1</span></span>
-      <span class="r-title">Coffee Cookies</span>
-      <span class="r-desc">Chewy, less sweet coffee chocolate-chunk cookies with an egg, baked in an OTG.</span>
-      <span class="r-status">Untested · not baked yet</span>
-    </a></li>
-    <li><a class="recipe" href="eggs/coffee-genoise/index.html">
-      <span class="tags"><span class="tag">Eggs</span><span class="tag ver">v1</span></span>
-      <span class="r-title">Coffee Genoise</span>
-      <span class="r-desc">Light coffee genoise soaked in coffee syrup, with a thin chocolate glaze, in an 8x8 pan.</span>
-      <span class="r-status">Untested · not baked yet</span>
-    </a></li>
-    <li><a class="recipe" href="eggs/coffee-walnut-sponge/index.html">
-      <span class="tags"><span class="tag">Eggs</span><span class="tag ver">v1</span></span>
-      <span class="r-title">Coffee Walnut Sponge</span>
-      <span class="r-desc">Less sweet coffee and walnut sponge in an 8x8 pan, split and filled with coffee buttercream.</span>
-      <span class="r-status">Untested · not baked yet</span>
-    </a></li>
-    <li><a class="recipe" href="eggs/mocha-chiffon/index.html">
-      <span class="tags"><span class="tag">Eggs</span><span class="tag ver">v1</span></span>
-      <span class="r-title">Mocha Chiffon Cake</span>
-      <span class="r-desc">Light, tall, less sweet mocha chiffon cake in an 8x8 pan, baked in an OTG.</span>
-      <span class="r-status">Untested · not baked yet</span>
-    </a></li>
-    <li><a class="recipe" href="eggs/victoria-sponge/index.html">
-      <span class="tags"><span class="tag">Eggs</span><span class="tag ver">v1</span></span>
-      <span class="r-title">Victoria Sponge</span>
-      <span class="r-desc">Less sweet Victoria sponge with jam and cream, baked as one deep 8x8 cake and split. Baked in an OTG.</span>
-      <span class="r-status">Untested · not made yet</span>
-    </a></li>
-    <li><a class="recipe" href="eggless/banoffee-jar/index.html">
-      <span class="tags"><span class="tag">Eggless</span><span class="tag mw">Microwave</span><span class="tag ver">v1</span></span>
-      <span class="r-title">Banoffee in a Jar</span>
-      <span class="r-desc">Single-serving banoffee with a microwave salted caramel, banana and coffee dahi. For the dorm, no fridge.</span>
-      <span class="r-status">Untested · not made yet</span>
-    </a></li>
-    <li><a class="recipe" href="eggless/coffee-mug-cake/index.html">
-      <span class="tags"><span class="tag">Eggless</span><span class="tag mw">Microwave</span><span class="tag ver">v1</span></span>
-      <span class="r-title">Coffee Mug Cake</span>
-      <span class="r-desc">Eggless coffee mug cake for one, made in a microwave in about 90 seconds. For the dorm.</span>
-      <span class="r-status">Untested · not made yet</span>
-    </a></li>
-    <li><a class="recipe" href="eggless/dry-mug-brownie/index.html">
-      <span class="tags"><span class="tag">Eggless</span><span class="tag mw">Microwave</span><span class="tag ver">v1</span></span>
-      <span class="r-title">Dry Mug Brownie</span>
-      <span class="r-desc">Eggless, less sweet mug brownie cooked to a dry, firm texture in a microwave. For the dorm.</span>
-      <span class="r-status">Untested · not made yet</span>
-    </a></li>
-    <li><a class="recipe" href="eggless/mocha-pudding/index.html">
-      <span class="tags"><span class="tag">Eggless</span><span class="tag mw">Microwave</span><span class="tag ver">v1</span></span>
-      <span class="r-title">Mocha Pudding</span>
-      <span class="r-desc">Less sweet microwave chocolate-coffee pudding from one small milk pack. For the dorm, no fridge.</span>
-      <span class="r-status">Untested · not made yet</span>
-    </a></li>
-  </ul>
+
+<section class="finder" id="finder" aria-label="Find a recipe" hidden>
+  <label class="search"><span class="label">Search</span>
+    <input id="q" type="search" placeholder="banana, mug, sponge, coffee" autocomplete="off" spellcheck="false" aria-describedby="hint"></label>
+  <div class="filters">
+    <span class="label" id="l-where">Kitchen</span>
+    <div class="chips" role="group" aria-labelledby="l-where" data-key="where">
+      <button type="button" class="chip" data-val="all" aria-pressed="true">All</button>
+      <button type="button" class="chip" data-val="home" aria-pressed="false">Home oven</button>
+      <button type="button" class="chip" data-val="dorm" aria-pressed="false">Dorm microwave</button>
+    </div>
+    <span class="label" id="l-eggs">Eggs</span>
+    <div class="chips" role="group" aria-labelledby="l-eggs" data-key="eggs">
+      <button type="button" class="chip" data-val="all" aria-pressed="true">All</button>
+      <button type="button" class="chip" data-val="eggless" aria-pressed="false">Eggless</button>
+      <button type="button" class="chip" data-val="eggs" aria-pressed="false">With eggs</button>
+    </div>
+    <span class="label" id="l-cat">Type</span>
+    <div class="chips" role="group" aria-labelledby="l-cat" data-key="cat">
+        <button type="button" class="chip" data-val="all" aria-pressed="true">All</button>
+        <button type="button" class="chip" data-cat="brownies-and-bars" aria-pressed="false">Brownies and bars <span class="n">5</span></button>
+        <button type="button" class="chip" data-cat="cakes-and-sponges" aria-pressed="false">Cakes and sponges <span class="n">6</span></button>
+        <button type="button" class="chip" data-cat="cookies-and-biscotti" aria-pressed="false">Cookies and biscotti <span class="n">3</span></button>
+        <button type="button" class="chip" data-cat="pancakes" aria-pressed="false">Pancakes <span class="n">1</span></button>
+        <button type="button" class="chip" data-cat="pies-and-puddings" aria-pressed="false">Pies and puddings <span class="n">3</span></button>
+        <button type="button" class="chip" data-cat="sweets" aria-pressed="false">Sweets <span class="n">1</span></button>
+    </div>
+  </div>
+  <div class="result"><p id="count" role="status">Showing all 19</p><p id="hint" class="label">Press / to search</p><button type="button" class="linkbtn" id="clear">Clear filters</button></div>
+</section>
+
+<main id="main">
+  <details class="cat" data-cat="brownies-and-bars" open>
+    <summary><h2>Brownies and bars <span class="count">5</span></h2></summary>
+    <ul class="rows">
+      <li class="row" data-where="home" data-eggs="eggs" data-text="coffee blondies dense, fudgy, less sweet brown-butter coffee blondies with eggs for an 8x8 pan. brownies and bars unsalted butter  large egg  egg yolk  brown sugar, packed  vanilla extract instant coffee  hot water all-purpose flour salt walnuts, toasted and chopped dark chocolate, 50–55%, chopped "><a href="eggs/coffee-blondies/index.html"><span class="r-title">Coffee Blondies</span><span class="r-desc">Dense, fudgy, less sweet brown-butter coffee blondies with eggs for an 8x8 pan.</span><span class="tags"><span class="tag">With eggs</span><span class="tag ver">v1</span><span class="tag soft">Untested</span></span></a></li>
+      <li class="row" data-where="home" data-eggs="eggs" data-text="coffee brownies fudgy, less sweet coffee brownies with eggs for an 8x8 pan, baked in an otg. brownies and bars dark chocolate, 50–55%, chopped  unsalted butter natural cocoa powder  large eggs  brown sugar, packed  vanilla extract instant coffee  hot water  all-purpose flour salt walnuts, chopped "><a href="eggs/coffee-brownies/index.html"><span class="r-title">Coffee Brownies</span><span class="r-desc">Fudgy, less sweet coffee brownies with eggs for an 8x8 pan, baked in an OTG.</span><span class="tags"><span class="tag">With eggs</span><span class="tag ver">v1</span><span class="tag soft">Untested</span></span></a></li>
+      <li class="row" data-where="home" data-eggs="eggless" data-text="eggless coffee blondies dense, fudgy, less sweet eggless brown-butter coffee blondies for an 8x8 pan, baked in an otg. brownies and bars unsalted butter  thick whole-milk dahi  brown sugar, packed  vanilla extract instant coffee  hot water  all-purpose flour cornflour  salt walnuts, toasted and chopped dark chocolate, 50–55%, chopped "><a href="eggless/coffee-blondies/index.html"><span class="r-title">Eggless Coffee Blondies</span><span class="r-desc">Dense, fudgy, less sweet eggless brown-butter coffee blondies for an 8x8 pan, baked in an OTG.</span><span class="tags"><span class="tag">Eggless</span><span class="tag ver">v1</span><span class="tag soft">Untested</span></span></a></li>
+      <li class="row" data-where="home" data-eggs="eggless" data-text="eggless coffee brownies dry, crisp-edged, less sweet eggless coffee brownies for an 8x8 pan, baked in an otg. brownies and bars dark chocolate, 50–55%, chopped  unsalted butter  natural cocoa powder  thick whole-milk dahi  brown sugar, packed  vanilla extract  instant coffee  hot water  all-purpose flour  cornflour  salt  walnuts, chopped "><a href="eggless/coffee-brownies/index.html"><span class="r-title">Eggless Coffee Brownies</span><span class="r-desc">Dry, crisp-edged, less sweet eggless coffee brownies for an 8x8 pan, baked in an OTG.</span><span class="tags"><span class="tag">Eggless</span><span class="tag ver">v3</span><span class="tag soft">Untested</span></span></a></li>
+      <li class="row" data-where="dorm" data-eggs="eggless" data-text="dry mug brownie eggless, less sweet mug brownie cooked to a dry, firm texture in a microwave. for the dorm. brownies and bars natural cocoa powder  instant coffee  hot water  neutral oil milk  vanilla extract  all-purpose flour  brown sugar  salt"><a href="eggless/dry-mug-brownie/index.html"><span class="r-title">Dry Mug Brownie</span><span class="r-desc">Eggless, less sweet mug brownie cooked to a dry, firm texture in a microwave. For the dorm.</span><span class="tags"><span class="tag">Eggless</span><span class="tag mw">Microwave</span><span class="tag ver">v1</span><span class="tag soft">Untested</span></span></a></li>
+    </ul>
+  </details>
+  <details class="cat" data-cat="cakes-and-sponges" open>
+    <summary><h2>Cakes and sponges <span class="count">6</span></h2></summary>
+    <ul class="rows">
+      <li class="row" data-where="home" data-eggs="eggs" data-text="coffee genoise light coffee genoise soaked in coffee syrup, with a thin chocolate glaze, in an 8x8 pan. cakes and sponges large eggs  caster sugar  all-purpose flour cornflour  salt unsalted butter  instant coffee hot water vanilla extract water caster sugar instant coffee  dark chocolate, 50–55%, chopped fine fresh cream, 25% fat salt"><a href="eggs/coffee-genoise/index.html"><span class="r-title">Coffee Genoise</span><span class="r-desc">Light coffee genoise soaked in coffee syrup, with a thin chocolate glaze, in an 8x8 pan.</span><span class="tags"><span class="tag">With eggs</span><span class="tag ver">v1</span><span class="tag soft">Untested</span></span></a></li>
+      <li class="row" data-where="home" data-eggs="eggs" data-text="coffee walnut sponge less sweet coffee and walnut sponge in an 8x8 pan, split and filled with coffee buttercream. cakes and sponges all-purpose flour caster sugar  baking powder  salt unsalted butter  large eggs  whole milk  vanilla extract instant coffee  hot water walnuts, toasted and chopped  walnut halves  unsalted butter  icing sugar  instant coffee hot water salt"><a href="eggs/coffee-walnut-sponge/index.html"><span class="r-title">Coffee Walnut Sponge</span><span class="r-desc">Less sweet coffee and walnut sponge in an 8x8 pan, split and filled with coffee buttercream.</span><span class="tags"><span class="tag">With eggs</span><span class="tag ver">v1</span><span class="tag soft">Untested</span></span></a></li>
+      <li class="row" data-where="home" data-eggs="eggless" data-text="eggless mocha sponge soft, less sweet eggless mocha sponge for an 8x8 pan. no eggs, no dahi. milk, vinegar and baking soda give the rise. cakes and sponges whole milk  instant coffee  neutral oil  white vinegar  vanilla extract all-purpose flour caster sugar  natural cocoa powder  baking soda  salt"><a href="eggless/mocha-sponge/index.html"><span class="r-title">Eggless Mocha Sponge</span><span class="r-desc">Soft, less sweet eggless mocha sponge for an 8x8 pan. No eggs, no dahi. Milk, vinegar and baking soda give the rise.</span><span class="tags"><span class="tag">Eggless</span><span class="tag ver">v1</span><span class="tag soft">Untested</span></span></a></li>
+      <li class="row" data-where="home" data-eggs="eggs" data-text="mocha chiffon cake light, tall, less sweet mocha chiffon cake in an 8x8 pan, baked in an otg. cakes and sponges water, just off the boil instant coffee  natural cocoa powder  egg yolks  neutral oil  vanilla extract all-purpose flour cornflour  baking powder salt caster sugar egg whites  caster sugar lemon juice "><a href="eggs/mocha-chiffon/index.html"><span class="r-title">Mocha Chiffon Cake</span><span class="r-desc">Light, tall, less sweet mocha chiffon cake in an 8x8 pan, baked in an OTG.</span><span class="tags"><span class="tag">With eggs</span><span class="tag ver">v1</span><span class="tag soft">Untested</span></span></a></li>
+      <li class="row" data-where="home" data-eggs="eggs" data-text="victoria sponge less sweet victoria sponge with jam and cream, baked as one deep 8x8 cake and split. baked in an otg. cakes and sponges all-purpose flour caster sugar  baking powder  salt unsalted butter, soft  large eggs  whole milk  vanilla extract strawberry or raspberry jam  whipping cream, 30% fat or more  icing sugar"><a href="eggs/victoria-sponge/index.html"><span class="r-title">Victoria Sponge</span><span class="r-desc">Less sweet Victoria sponge with jam and cream, baked as one deep 8x8 cake and split. Baked in an OTG.</span><span class="tags"><span class="tag">With eggs</span><span class="tag ver">v1</span><span class="tag soft">Untested</span></span></a></li>
+      <li class="row" data-where="dorm" data-eggs="eggless" data-text="coffee mug cake eggless coffee mug cake for one, made in a microwave in about 90 seconds. for the dorm. cakes and sponges all-purpose flour  brown sugar  baking powder salt instant coffee  hot water  milk  neutral oil  vanilla extract "><a href="eggless/coffee-mug-cake/index.html"><span class="r-title">Coffee Mug Cake</span><span class="r-desc">Eggless coffee mug cake for one, made in a microwave in about 90 seconds. For the dorm.</span><span class="tags"><span class="tag">Eggless</span><span class="tag mw">Microwave</span><span class="tag ver">v1</span><span class="tag soft">Untested</span></span></a></li>
+    </ul>
+  </details>
+  <details class="cat" data-cat="cookies-and-biscotti" open>
+    <summary><h2>Cookies and biscotti <span class="count">3</span></h2></summary>
+    <ul class="rows">
+      <li class="row" data-where="home" data-eggs="eggs" data-text="coffee biscotti dry, crisp, less sweet coffee and almond biscotti, baked twice in an otg. cookies and biscotti instant coffee  hot water  large eggs  caster sugar  unsalted butter, melted  vanilla extract all-purpose flour baking powder salt whole almonds  dark chocolate, 50–55%, chopped "><a href="eggs/coffee-biscotti/index.html"><span class="r-title">Coffee Biscotti</span><span class="r-desc">Dry, crisp, less sweet coffee and almond biscotti, baked twice in an OTG.</span><span class="tags"><span class="tag">With eggs</span><span class="tag ver">v1</span><span class="tag soft">Untested</span></span></a></li>
+      <li class="row" data-where="home" data-eggs="eggs" data-text="coffee cookies chewy, less sweet coffee chocolate-chunk cookies with an egg, baked in an otg. cookies and biscotti unsalted butter  brown sugar, packed  large egg  vanilla extract instant coffee  hot water all-purpose flour  cornflour  baking soda salt dark chocolate, 50–55%, chopped  walnuts, chopped "><a href="eggs/coffee-cookies/index.html"><span class="r-title">Coffee Cookies</span><span class="r-desc">Chewy, less sweet coffee chocolate-chunk cookies with an egg, baked in an OTG.</span><span class="tags"><span class="tag">With eggs</span><span class="tag ver">v1</span><span class="tag soft">Untested</span></span></a></li>
+      <li class="row" data-where="home" data-eggs="eggless" data-text="eggless coffee cookies chewy, less sweet eggless coffee chocolate-chunk cookies, baked in an otg. cookies and biscotti unsalted butter  brown sugar, packed  thick whole-milk dahi  vanilla extract  instant coffee  hot water  all-purpose flour cornflour  baking soda  salt  dark chocolate, 50–55%, chopped  walnuts, chopped "><a href="eggless/coffee-cookies/index.html"><span class="r-title">Eggless Coffee Cookies</span><span class="r-desc">Chewy, less sweet eggless coffee chocolate-chunk cookies, baked in an OTG.</span><span class="tags"><span class="tag">Eggless</span><span class="tag ver">v1</span><span class="tag soft">Untested</span></span></a></li>
+    </ul>
+  </details>
+  <details class="cat" data-cat="pancakes" open>
+    <summary><h2>Pancakes <span class="count">1</span></h2></summary>
+    <ul class="rows">
+      <li class="row" data-where="home" data-eggs="eggless" data-text="eggless coffee dahi pancakes soft, less sweet eggless coffee pancakes made with dahi, cooked on a tawa. pancakes instant coffee  hot water  plain whole-milk dahi  whole milk  unsalted butter, melted  vanilla extract all-purpose flour brown sugar  baking powder baking soda  salt butter or ghee  sliced banana and thick dahi "><a href="eggless/coffee-pancakes/index.html"><span class="r-title">Eggless Coffee Dahi Pancakes</span><span class="r-desc">Soft, less sweet eggless coffee pancakes made with dahi, cooked on a tawa.</span><span class="tags"><span class="tag">Eggless</span><span class="tag ver">v1</span><span class="tag soft">Untested</span></span></a></li>
+    </ul>
+  </details>
+  <details class="cat" data-cat="pies-and-puddings" open>
+    <summary><h2>Pies and puddings <span class="count">3</span></h2></summary>
+    <ul class="rows">
+      <li class="row" data-where="home" data-eggs="eggless" data-text="banoffee pie no-bake, less sweet banoffee pie in an 8x8 pan, with salted caramel and coffee whipped cream. pies and puddings digestive biscuits  unsalted butter, melted salt sweetened condensed milk  unsalted butter brown sugar  salt  ripe bananas  whipping cream, 30% fat or more  instant coffee  icing sugar  natural cocoa powder "><a href="eggless/banoffee-pie/index.html"><span class="r-title">Banoffee Pie</span><span class="r-desc">No-bake, less sweet banoffee pie in an 8x8 pan, with salted caramel and coffee whipped cream.</span><span class="tags"><span class="tag">Eggless</span><span class="tag ver">v1</span><span class="tag soft">Untested</span></span></a></li>
+      <li class="row" data-where="dorm" data-eggs="eggless" data-text="banoffee in a jar single-serving banoffee with a microwave salted caramel, banana and coffee dahi. for the dorm, no fridge. pies and puddings digestive biscuits ghee  brown sugar  ghee milk  salt  ripe banana  thick dahi  instant coffee  hot water "><a href="eggless/banoffee-jar/index.html"><span class="r-title">Banoffee in a Jar</span><span class="r-desc">Single-serving banoffee with a microwave salted caramel, banana and coffee dahi. For the dorm, no fridge.</span><span class="tags"><span class="tag">Eggless</span><span class="tag mw">Microwave</span><span class="tag ver">v1</span><span class="tag soft">Untested</span></span></a></li>
+      <li class="row" data-where="dorm" data-eggs="eggless" data-text="mocha pudding less sweet microwave chocolate-coffee pudding from one small milk pack. for the dorm, no fridge. pies and puddings cornflour  natural cocoa powder brown sugar  instant coffee  salt milk, a 200 ml uht pack  vanilla extract "><a href="eggless/mocha-pudding/index.html"><span class="r-title">Mocha Pudding</span><span class="r-desc">Less sweet microwave chocolate-coffee pudding from one small milk pack. For the dorm, no fridge.</span><span class="tags"><span class="tag">Eggless</span><span class="tag mw">Microwave</span><span class="tag ver">v1</span><span class="tag soft">Untested</span></span></a></li>
+    </ul>
+  </details>
+  <details class="cat" data-cat="sweets" open>
+    <summary><h2>Sweets <span class="count">1</span></h2></summary>
+    <ul class="rows">
+      <li class="row" data-where="home" data-eggs="eggless" data-text="mocha truffles less sweet, strong coffee chocolate truffles. no oven, no eggs, no added sugar. sweets dark chocolate, 50–55%, chopped fine  fresh cream, 25% fat  unsalted butter  instant coffee  vanilla extract salt  walnuts, toasted and chopped fine  natural cocoa powder "><a href="eggless/mocha-truffles/index.html"><span class="r-title">Mocha Truffles</span><span class="r-desc">Less sweet, strong coffee chocolate truffles. No oven, no eggs, no added sugar.</span><span class="tags"><span class="tag">Eggless</span><span class="tag ver">v1</span><span class="tag soft">Untested</span></span></a></li>
+    </ul>
+  </details>
+  <div class="empty" id="empty" hidden><b>No recipe matches</b><p>Try another word, or clear the filters.</p><button type="button" class="btn" data-clear>Clear filters</button></div>
 </main>
-<footer>Each card has tick boxes, step timers and a print button.</footer>
+<footer>Each card has tick boxes, step timers and a print button. Filters stay in the address, so a filtered view can be bookmarked.</footer>
 </div>
 <script>
 (() => {
-  // Same theme key as the recipe cards, so the choice carries over.
-  const btn = document.getElementById('theme'), root = document.documentElement, modes = ['auto', 'light', 'dark'];
+  'use strict';
+  // Theme: same storage key as the recipe cards, so the choice carries over.
+  const tbtn = document.getElementById('theme'), root = document.documentElement, modes = ['auto', 'light', 'dark'];
   let mode = 'auto';
   try { mode = modes.includes(localStorage.getItem('theme')) ? localStorage.getItem('theme') : 'auto'; } catch (_) {}
-  const apply = () => { if (mode === 'auto') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', mode); btn.textContent = 'Theme: ' + mode; };
-  btn.addEventListener('click', () => { mode = modes[(modes.indexOf(mode) + 1) % 3]; apply(); try { localStorage.setItem('theme', mode); } catch (_) {} });
+  const applyTheme = () => { if (mode === 'auto') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', mode); tbtn.textContent = 'Theme: ' + mode; };
+  tbtn.addEventListener('click', () => { mode = modes[(modes.indexOf(mode) + 1) % 3]; applyTheme(); try { localStorage.setItem('theme', mode); } catch (_) {} });
+  applyTheme();
+
+  // Finder. Without JS every recipe still shows, grouped by type.
+  document.getElementById('finder').hidden = false;
+  const q = document.getElementById('q'), rows = [...document.querySelectorAll('.row')], cats = [...document.querySelectorAll('.cat')];
+  const total = rows.length, countEl = document.getElementById('count'), empty = document.getElementById('empty');
+  const keys = ['where', 'eggs', 'cat'];
+  const filtering = () => Boolean(state.q) || keys.some(k => state[k] !== 'all');
+  const params = new URLSearchParams(location.search);
+  const state = { q: params.get('q') || '', where: params.get('where') || 'all', eggs: params.get('eggs') || 'all', cat: params.get('cat') || 'all' };
+  q.value = state.q;
+
+  const matches = (r, ignoreCat) => {
+    const terms = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+    return (state.where === 'all' || r.dataset.where === state.where)
+      && (state.eggs === 'all' || r.dataset.eggs === state.eggs)
+      && (ignoreCat || state.cat === 'all' || r.closest('.cat').dataset.cat === state.cat)
+      && terms.every(t => r.dataset.text.includes(t));
+  };
+
+  function apply() {
+    let shown = 0;
+    rows.forEach(r => { r.hidden = !matches(r, false); if (!r.hidden) shown++; });
+    cats.forEach(c => {
+      const n = c.querySelectorAll('.row:not([hidden])').length;
+      c.hidden = n === 0;
+      if (filtering() && n) c.open = true;  // a search or filter opens every section with a match
+      c.querySelector('.count').textContent = n;
+    });
+    // Type chips show how many match the other filters, so a dead end is visible before the tap.
+    document.querySelectorAll('[data-key="cat"] .chip[data-cat]').forEach(ch => {
+      const n = rows.filter(r => r.closest('.cat').dataset.cat === ch.dataset.cat && matches(r, true)).length;
+      ch.querySelector('.n').textContent = n;
+      ch.disabled = n === 0 && state.cat !== ch.dataset.cat;
+    });
+    keys.forEach(k => document.querySelectorAll(`[data-key="${k}"] .chip`).forEach(ch => {
+      ch.setAttribute('aria-pressed', String((ch.dataset.val || ch.dataset.cat) === state[k]));
+    }));
+    countEl.textContent = shown === total ? `Showing all ${total}` : `Showing ${shown} of ${total}`;
+    empty.hidden = shown > 0;
+    const p = new URLSearchParams();
+    if (state.q) p.set('q', state.q);
+    keys.forEach(k => { if (state[k] !== 'all') p.set(k, state[k]); });
+    history.replaceState(null, '', p.toString() ? '?' + p : location.pathname);
+  }
+
+  document.querySelectorAll('[data-key] .chip').forEach(ch => ch.addEventListener('click', () => {
+    const k = ch.parentElement.dataset.key, v = ch.dataset.val || ch.dataset.cat;
+    state[k] = (k === 'cat' && state.cat === v) ? 'all' : v;  // tapping the active type again shows all types
+    apply();
+  }));
+  q.addEventListener('input', () => { state.q = q.value.trim(); apply(); });
+  const clear = () => { state.q = ''; q.value = ''; keys.forEach(k => { state[k] = 'all'; }); apply(); };
+  document.getElementById('clear').addEventListener('click', clear);
+  document.querySelector('[data-clear]').addEventListener('click', () => { clear(); q.focus(); });
+  document.addEventListener('keydown', e => {
+    if (e.key === '/' && document.activeElement !== q && !e.ctrlKey && !e.metaKey) { e.preventDefault(); q.focus(); }
+    else if (e.key === 'Escape' && document.activeElement === q && q.value) { q.value = ''; state.q = ''; apply(); }
+  });
   apply();
+  // On a phone, start with the sections closed: a short list of types instead of one long scroll.
+  if (!filtering() && matchMedia('(max-width: 620px)').matches) cats.forEach(c => { c.open = false; });
 })();
 </script>
 </body>
