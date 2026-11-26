@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5e9d0">
+<meta name="description" content="Less sweet Victoria sponge with jam and cream, baked as one deep 8x8 cake and split. Baked in an OTG. Version 1.">
+<title>Victoria Sponge</title>
+<style>
+/* Cream neobrutalist. Hard ink borders, offset shadows, flat colour. System fonts only: opens from file:// with no network.
+   Light and dark. No inner scroll areas: the page is the only scroller. */
+:root {
+  color-scheme: light;
+  --paper: #f5e9d0; --panel: #fffaf0; --tint: #ecdcb8;
+  --ink: #1a1410; --muted: #4f4439;
+  --line: #1a1410;                 /* borders and hard shadows */
+  --accent: #ff9f45; --accent-2: #ffd45c; --on-accent: #1a1410;
+  --ok: #8fd18a;
+  --bd: 3px solid var(--line); --sh: 6px 6px 0 var(--line); --sh-sm: 3px 3px 0 var(--line);
+  --r: 6px;
+  --disp: ui-sans-serif, "Helvetica Neue", "Adwaita Sans", "Segoe UI", Arial, sans-serif;
+  --mono: ui-monospace, "JetBrains Mono", "DejaVu Sans Mono", Consolas, monospace;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #1c1712; --panel: #2a231b; --tint: #3a3025;
+  --ink: #f6ecd6; --muted: #cbbea5;
+  --line: #f0e3c8;
+  --accent: #ff9f45; --accent-2: #ffd45c; --on-accent: #1a1410;
+  --ok: #8fd18a;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #1c1712; --panel: #2a231b; --tint: #3a3025;
+    --ink: #f6ecd6; --muted: #cbbea5;
+    --line: #f0e3c8;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 var(--disp); overflow-wrap: anywhere; }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.wrap { width: min(1000px, 100% - 32px); margin: 0 auto; padding: 32px 0 64px; display: grid; gap: 28px; }
+.eyebrow { font: 800 .74rem/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+/* Header */
+.hero { display: grid; gap: 16px; background: var(--accent-2); color: #1a1410; border: var(--bd); box-shadow: var(--sh); border-radius: var(--r); padding: 24px; }
+.hero .eyebrow { color: #1a1410; }
+h1 { font: 900 clamp(2.2rem, 7vw, 4rem)/1 var(--disp); letter-spacing: -.03em; text-transform: uppercase; }
+h1 em { font-style: normal; background: #1a1410; color: var(--accent-2); padding: 0 .15em; }
+.lede { max-width: 60ch; font-weight: 500; }
+.meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+.meta div { display: grid; background: #fffaf0; color: #1a1410; border: 2px solid #1a1410; border-radius: var(--r); padding: 8px 10px; }
+.meta dt { font: 800 .66rem/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #4f4439; }
+.meta dd { font: 800 1rem/1.3 var(--disp); }
+.status { justify-self: start; font: 800 .72rem/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; background: #1a1410; color: #fffaf0; border-radius: var(--r); padding: 8px 10px; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* Buttons: they press into their shadow */
+.btn { min-height: 44px; padding: 8px 16px; border: var(--bd); border-radius: var(--r); background: var(--panel); color: var(--ink); box-shadow: var(--sh-sm);
+  font: 800 .9rem/1.2 var(--disp); white-space: nowrap; transition: transform 90ms ease-out, box-shadow 90ms ease-out, background-color 90ms ease-out; }
+.hero .btn { border-color: #1a1410; box-shadow: 3px 3px 0 #1a1410; background: #fffaf0; color: #1a1410; }
+.btn:hover { background: var(--tint); }
+.hero .btn:hover { background: #ecdcb8; }
+.btn:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--line); }
+.btn.primary { background: var(--accent); color: var(--on-accent); }
+.hero .btn.primary { background: var(--accent); }
+.btn[aria-pressed="true"] { background: var(--ok); color: #1a1410; }
+.btn.small { min-height: 40px; padding: 6px 12px; font-size: .82rem; }
+
+/* Panels */
+.panel { background: var(--panel); border: var(--bd); box-shadow: var(--sh); border-radius: var(--r); padding: 22px; }
+h2 { font: 900 1.7rem/1.1 var(--disp); letter-spacing: -.02em; text-transform: uppercase; margin-bottom: 12px; }
+h2 .count { font: 800 .8rem/1 var(--mono); letter-spacing: .04em; vertical-align: middle; margin-left: 8px; background: var(--accent); color: var(--on-accent); border: 2px solid var(--line); border-radius: var(--r); padding: 4px 8px; }
+
+/* Ingredients: first block after the header. Groups flow into columns; the page scrolls, never the box. */
+.ing-cols { columns: 2 300px; column-gap: 28px; }
+.grp { break-inside: avoid; margin-bottom: 18px; }
+.group { display: inline-block; font: 800 .72rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; background: var(--ink); color: var(--paper); padding: 5px 8px; border-radius: var(--r); margin-bottom: 4px; }
+.ing { display: grid; grid-template-columns: 26px 7.4em minmax(0, 1fr); gap: 12px; align-items: start; min-height: 44px; padding: 8px 0; border-bottom: 2px dashed var(--muted); cursor: pointer; }
+.ing input { appearance: none; -webkit-appearance: none; width: 26px; height: 26px; margin: 0; border: var(--bd); border-radius: 4px; background: var(--panel); cursor: pointer; display: grid; place-content: center; }
+.ing input:checked { background: var(--accent); }
+.ing input:checked::after { content: ""; width: 12px; height: 6px; border: solid var(--on-accent); border-width: 0 0 3px 3px; transform: translateY(-1px) rotate(-45deg); }
+.amt { font: 800 .9rem/1.3 var(--mono); font-variant-numeric: tabular-nums; }
+.amt .g { display: block; font-weight: 600; font-size: .72rem; color: var(--muted); }
+/* "You need" chips: the amounts for one step, at a glance */
+.need { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.need li { border: 2px solid var(--line); border-radius: var(--r); background: var(--accent-2); color: #1a1410; padding: 4px 10px; font-weight: 700; font-size: .9rem; line-height: 1.35; }
+.need b { font-family: var(--mono); font-weight: 800; }
+.need .g { font: 600 .74rem/1 var(--mono); color: #4f4439; margin-left: 4px; }
+.need-label { font: 800 .7rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: -4px; }
+.was { display: block; font-weight: 600; font-size: .72rem; color: var(--muted); text-decoration: line-through 1px; }
+.name { font-weight: 700; }
+.ing small { display: block; font-weight: 500; color: var(--muted); font-size: .8rem; line-height: 1.4; }
+.ing input:checked ~ .name { text-decoration: line-through; color: var(--muted); }
+
+/* House rules */
+.rules { background: var(--accent); color: #1a1410; border: var(--bd); box-shadow: var(--sh); border-radius: var(--r); padding: 18px 22px; }
+.rules .eyebrow { color: #1a1410; }
+.rules ol { list-style: none; padding: 0; display: grid; gap: 8px; margin-top: 8px; }
+.rules li { display: grid; grid-template-columns: 2.4em 1fr; align-items: baseline; }
+.rules .n { font: 900 1.3rem/1 var(--mono); }
+
+/* Steps */
+.method { display: grid; gap: 16px; }
+.steps { list-style: none; padding: 0; display: grid; gap: 18px; }
+.step { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 0 16px; background: var(--panel); border: var(--bd); box-shadow: var(--sh); border-radius: var(--r); padding: 18px; transition: background-color 120ms ease-out; }
+.num { display: grid; place-items: center; width: 52px; height: 52px; background: var(--accent-2); color: #1a1410; border: var(--bd); border-radius: var(--r); font: 900 1.6rem/1 var(--mono); }
+.step-body { display: grid; gap: 10px; min-width: 0; }
+.step-head { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between; }
+.step h3 { font: 900 1.25rem/1.2 var(--disp); }
+.step.done { background: var(--tint); }
+.step.done .num { background: var(--ok); }
+.step.done h3 { text-decoration: line-through 2px; color: var(--muted); }
+.tag { display: inline-block; font: 800 .68rem/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; background: var(--accent); color: var(--on-accent); border: 2px solid var(--line); border-radius: var(--r); padding: 4px 6px; margin-right: 6px; vertical-align: 2px; }
+.note { background: var(--tint); border: 2px solid var(--line); border-radius: var(--r); padding: 8px 12px; font-weight: 600; font-size: .95rem; max-width: 64ch; }
+.note::before { content: "Note: "; font: 800 .72rem/1 var(--mono); text-transform: uppercase; letter-spacing: .06em; }
+
+/* Timers */
+.timer { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.clock { font: 800 1.4rem/1 var(--mono); font-variant-numeric: tabular-nums; padding: 9px 12px; border: var(--bd); border-radius: var(--r); background: var(--paper); min-width: 6.4ch; text-align: center; }
+.timer.ringing .clock { background: var(--accent); color: var(--on-accent); }
+.tstatus { font: 800 .78rem/1.3 var(--mono); color: var(--muted); }
+
+/* Notes */
+.notes ul { padding-left: 1.2em; display: grid; gap: 8px; }
+.notes li::marker { color: var(--accent); font-weight: 900; }
+.notes h2 + ul + h2 { margin-top: 24px; }
+footer { border-top: var(--bd); padding-top: 14px; font: .78rem/1.6 var(--mono); color: var(--muted); }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+@media (max-width: 520px) {
+  .step { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .num { width: 44px; height: 44px; font-size: 1.3rem; }
+}
+@media print {
+  :root, :root[data-theme="dark"] { --paper: #fff; --panel: #fff; --tint: #eee; --ink: #000; --muted: #333; --line: #000; color-scheme: light; }
+  body { background: #fff; color: #000; font-size: 11.5pt; }
+  .toolbar, .timer, .step-head .btn { display: none !important; }
+  .need li { background: #fff; }
+  .hero, .panel, .rules, .step { box-shadow: none; }
+  .step { break-inside: avoid; }
+  * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <p class="eyebrow">With eggs · v1 · 26/11/2026 · first version</p>
+  <h1>Victoria <em>sponge</em></h1>
+  <p class="lede">The classic jam and cream sponge, about 30% less sweet. One deep cake from your 8 × 8 pan, split in two.</p>
+  <dl class="meta"><div><dt>Makes</dt><dd>9 squares</dd></div><div><dt>Pan</dt><dd>8 × 8 in, metal</dd></div><div><dt>OTG</dt><dd>170 °C, fan off</dd></div><div><dt>Bake</dt><dd>30–38 min</dd></div><div><dt>Eggs</dt><dd>3</dd></div></dl>
+  <span class="status">Untested · not made yet</span>
+  <div class="toolbar">
+    <button type="button" class="btn" id="sound" aria-pressed="false">Timer sound: off</button>
+    <button type="button" class="btn" id="theme">Theme: auto</button>
+    <button type="button" class="btn" id="clear">Clear ticks</button>
+    <button type="button" class="btn primary" onclick="window.print()">Print / save PDF</button>
+  </div>
+</header>
+
+<section class="ingredients panel" aria-labelledby="ing-title">
+  <h2 id="ing-title">Ingredients</h2>
+  <div class="ing-cols">
+    <div class="grp">
+      <p class="group">Dry</p>
+      <label class="ing"><input type="checkbox"><span class="amt">175 g</span><span class="name">All-purpose flour</span></label>
+      <label class="ing"><input type="checkbox"><span class="amt">125 g</span><span class="name">Caster sugar <small>About 30% less than the usual 175 g</small></span></label>
+      <label class="ing"><input type="checkbox"><span class="amt">8 g<span class="g">2 tsp</span></span><span class="name">Baking powder <small>Fresh, under 6 months open</small></span></label>
+      <label class="ing"><input type="checkbox"><span class="amt">1.5 g<span class="g">¼ tsp</span></span><span class="name">Salt</span></label>
+    </div>
+    <div class="grp">
+      <p class="group">Rubbed in</p>
+      <label class="ing"><input type="checkbox"><span class="amt">175 g</span><span class="name">Unsalted butter, soft <small>Soft enough to press with a finger, not melted</small></span></label>
+    </div>
+    <div class="grp">
+      <p class="group">Wet</p>
+      <label class="ing"><input type="checkbox"><span class="amt">3<span class="g">about 150 g</span></span><span class="name">Large eggs <small>Room temperature</small></span></label>
+      <label class="ing"><input type="checkbox"><span class="amt">30 g</span><span class="name">Whole milk <small>Room temperature</small></span></label>
+      <label class="ing"><input type="checkbox"><span class="amt">4 g<span class="g">1 tsp</span></span><span class="name">Vanilla extract</span></label>
+    </div>
+    <div class="grp">
+      <p class="group">Filling</p>
+      <label class="ing"><input type="checkbox"><span class="amt">120 g</span><span class="name">Strawberry or raspberry jam <small>A tart jam is less sweet. Or 150 g mashed fresh strawberries</small></span></label>
+      <label class="ing"><input type="checkbox"><span class="amt">150 g</span><span class="name">Whipping cream, 30% fat or more <small>Cold. No sugar: the jam is sweet enough</small></span></label>
+      <label class="ing"><input type="checkbox"><span class="amt">5 g<span class="g">1½ tsp</span></span><span class="name">Icing sugar</span></label>
+    </div>
+  </div>
+</section>
+
+<section class="equipment panel" aria-labelledby="eq-title">
+  <h2 id="eq-title">Equipment</h2>
+  <div class="ing-cols">
+    <div class="grp">
+      <p class="group">Mix</p>
+      <label class="ing"><input type="checkbox"><span class="amt">1</span><span class="name">Kitchen scale</span></label>
+      <label class="ing"><input type="checkbox"><span class="amt">1</span><span class="name">Large mixing bowl <small>For the dry bowl</small></span></label>
+      <label class="ing"><input type="checkbox"><span class="amt">1</span><span class="name">Jug <small>For the wet mix</small></span></label>
+      <label class="ing"><input type="checkbox"><span class="amt">1</span><span class="name">Electric whisk or a balloon whisk <small>Electric is easier for the cream</small></span></label>
+      <label class="ing"><input type="checkbox"><span class="amt">1</span><span class="name">Silicone spatula</span></label>
+    </div>
+    <div class="grp">
+      <p class="group">Bake</p>
+      <label class="ing"><input type="checkbox"><span class="amt">1</span><span class="name">8 × 8 in metal pan <small>Greased and lined with parchment</small></span></label>
+      <label class="ing"><input type="checkbox"><span class="amt">1</span><span class="name">Wooden skewer <small>For the bake test</small></span></label>
+      <label class="ing"><input type="checkbox"><span class="amt">1</span><span class="name">Wire cooling rack</span></label>
+      <label class="ing"><input type="checkbox"><span class="amt">1</span><span class="name">Long serrated knife <small>To split the cake</small></span></label>
+      <label class="ing"><input type="checkbox"><span class="amt">1</span><span class="name">Oven thermometer <small>Optional, but your OTG dials run hot</small></span></label>
+    </div>
+  </div>
+</section>
+
+<main class="method">
+    <section class="rules" aria-labelledby="rules-title">
+      <p class="eyebrow" id="rules-title">House rules</p>
+      <ol>
+        <li><span class="n">i.</span><span><b>Wet into dry.</b> Pour the wet mix into the dry bowl, never the dry into the wet.</span></li>
+        <li><span class="n">ii.</span><span><b>Stir clockwise.</b> Always clockwise.</span></li>
+      </ol>
+    </section>
+
+    <h2>Method</h2>
+    <p class="note">Take the butter, eggs and milk out 1 hour before. They must be at room temperature, or the batter will not hold air.</p>
+    <ol class="steps">
+
+      <li class="step">
+        <span class="num" aria-hidden="true">1</span>
+        <div class="step-body">
+          <div class="step-head"><h3>Preheat the OTG</h3><button type="button" class="btn small" data-done aria-pressed="false">Mark done</button></div>
+          <p>Rack in the middle, top and bottom rods on at 170 °C, fan off. Preheat for 15 minutes. Grease and line the pan.</p>
+          <div class="timer" data-seconds="900" data-name="preheat"><span class="clock">15:00</span><button type="button" class="btn small" data-act="start">Start</button><button type="button" class="btn small" data-act="reset">Reset</button><span class="tstatus" role="status"></span></div>
+        </div>
+      </li>
+      <li class="step">
+        <span class="num" aria-hidden="true">2</span>
+        <div class="step-body">
+          <div class="step-head"><h3>Rub the butter into the dry bowl</h3><button type="button" class="btn small" data-done aria-pressed="false">Mark done</button></div>
+          <p class="need-label">You need</p><ul class="need"><li><b>175 g</b> All-purpose flour</li><li><b>125 g</b> Caster sugar</li><li><b>8 g</b> Baking powder<span class="g">2 tsp</span></li><li><b>1.5 g</b> Salt<span class="g">¼ tsp</span></li><li><b>175 g</b> Soft butter</li></ul>
+          <p>Whisk the flour, sugar, baking powder and salt in the large bowl. Add the soft butter in pieces.</p>
+          <p>Rub it in with your fingertips, or beat it on low, until it looks like fine damp sand with no butter lumps.</p>
+          <p class="note">This is reverse creaming. It keeps the house rule (wet into dry) and gives a fine, even crumb.</p>
+        </div>
+      </li>
+      <li class="step">
+        <span class="num" aria-hidden="true">3</span>
+        <div class="step-body">
+          <div class="step-head"><h3>Make the wet mix</h3><button type="button" class="btn small" data-done aria-pressed="false">Mark done</button></div>
+          <p class="need-label">You need</p><ul class="need"><li><b>3</b> Eggs<span class="g">about 150 g</span></li><li><b>30 g</b> Milk</li><li><b>4 g</b> Vanilla<span class="g">1 tsp</span></li></ul>
+          <p>In the jug, whisk the eggs, milk and vanilla until even.</p>
+        </div>
+      </li>
+      <li class="step">
+        <span class="num" aria-hidden="true">4</span>
+        <div class="step-body">
+          <div class="step-head"><h3>Wet into dry, stirred clockwise</h3><button type="button" class="btn small" data-done aria-pressed="false">Mark done</button></div>
+          <p><span class="tag">Rule i</span>Pour half the wet mix into the dry bowl. <span class="tag">Rule ii</span>Beat clockwise for 1 minute until thick and smooth.</p>
+          <p>Add the rest of the wet mix and beat clockwise 30 seconds more, until pale and creamy. Scrape the bowl once.</p>
+        </div>
+      </li>
+      <li class="step">
+        <span class="num" aria-hidden="true">5</span>
+        <div class="step-body">
+          <div class="step-head"><h3>Bake</h3><button type="button" class="btn small" data-done aria-pressed="false">Mark done</button></div>
+          <p>Spread the batter level in the pan. Bake 30 minutes, then test: the top is golden and springs back when pressed, and a skewer in the centre comes out clean.</p>
+          <p>If not, bake 2 more minutes and test again. Expect 30–38 minutes.</p>
+          <p class="note">Do not open the door before 25 minutes. A sponge that cools early sinks in the middle.</p>
+          <div class="timer" data-seconds="1800" data-name="first bake check"><span class="clock">30:00</span><button type="button" class="btn small" data-act="start">Start</button><button type="button" class="btn small" data-act="reset">Reset</button><span class="tstatus" role="status"></span></div>
+        </div>
+      </li>
+      <li class="step">
+        <span class="num" aria-hidden="true">6</span>
+        <div class="step-body">
+          <div class="step-head"><h3>Cool fully</h3><button type="button" class="btn small" data-done aria-pressed="false">Mark done</button></div>
+          <p>Cool 10 minutes in the pan, then lift out by the parchment and cool completely on a rack, about 1 hour. Warm cake melts the cream.</p>
+          <div class="timer" data-seconds="3600" data-name="cooling"><span class="clock">60:00</span><button type="button" class="btn small" data-act="start">Start</button><button type="button" class="btn small" data-act="reset">Reset</button><span class="tstatus" role="status"></span></div>
+        </div>
+      </li>
+      <li class="step">
+        <span class="num" aria-hidden="true">7</span>
+        <div class="step-body">
+          <div class="step-head"><h3>Split and fill</h3><button type="button" class="btn small" data-done aria-pressed="false">Mark done</button></div>
+          <p class="need-label">You need</p><ul class="need"><li><b>120 g</b> Jam</li><li><b>150 g</b> Whipping cream</li><li><b>5 g</b> Icing sugar, to dust<span class="g">1½ tsp</span></li></ul>
+          <p>Whip the cold cream to soft peaks. Slice the cake in half across with the serrated knife.</p>
+          <p>Spread the jam on the bottom half, then the cream on the jam. Put the top half on, cut side down. Dust with icing sugar and cut into 9 squares.</p>
+        </div>
+      </li>
+    </ol>
+
+    <section class="notes panel" aria-labelledby="why-title">
+      <h2 id="why-title">First version: built for your taste</h2>
+      <ul>
+        <li><b>Less sweet:</b> 125 g sugar against the usual 175 g, about 30% less. No sugar in the cream.</li>
+        <li><b>One deep cake:</b> you have one 8 × 8 pan, so the batter bakes as one cake and is split, instead of two round tins.</li>
+        <li><b>Wet into dry:</b> reverse creaming puts the butter into the dry bowl first, so the wet mix goes in last, as your house rule asks.</li>
+      </ul>
+    </section>
+
+    <section class="notes panel" aria-labelledby="notes-title">
+      <h2 id="notes-title">Notes</h2>
+      <ul>
+        <li><b>Domed or cracked top:</b> the OTG ran hot. Bake at 160 °C next time and trim the dome flat before filling.</li>
+        <li><b>Sunk in the middle:</b> underbaked, or the door opened early. Bake 3 minutes longer.</li>
+        <li><b>Dry:</b> bake 3 minutes less.</li>
+        <li><b>Storage:</b> with cream, in the fridge for 2 days. Unfilled cake keeps 3 days airtight.</li>
+      </ul>
+    </section>
+</main>
+
+<footer>v1: written 26/11/2026 from PREFERENCES.md. All quantities untested. Not made yet. After making it, record the result in PREFERENCES.md and LOG.md.</footer>
+</div>
+
+<script>
+(() => {
+  'use strict';
+  let soundOn = false, audio = null, wakeLock = null;
+
+  // Theme: auto follows the system; the button cycles auto, light, dark. Storage may be blocked, so it is optional.
+  const themeBtn = document.getElementById('theme'), root = document.documentElement, modes = ['auto', 'light', 'dark'];
+  let mode = 'auto';
+  try { mode = modes.includes(localStorage.getItem('theme')) ? localStorage.getItem('theme') : 'auto'; } catch (_) { /* no storage */ }
+  const applyTheme = () => {
+    if (mode === 'auto') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', mode);
+    themeBtn.textContent = 'Theme: ' + mode;
+  };
+  themeBtn.addEventListener('click', () => {
+    mode = modes[(modes.indexOf(mode) + 1) % 3]; applyTheme();
+    try { localStorage.setItem('theme', mode); } catch (_) { /* no storage */ }
+  });
+  applyTheme();
+
+  // Sound starts off; turning it on plays one beep so you know it works.
+  const soundBtn = document.getElementById('sound');
+  soundBtn.addEventListener('click', () => {
+    soundOn = !soundOn;
+    soundBtn.setAttribute('aria-pressed', String(soundOn));
+    soundBtn.textContent = soundOn ? 'Timer sound: on' : 'Timer sound: off';
+    if (soundOn) { try { audio = audio || new AudioContext(); audio.resume(); beep(1); } catch (_) { /* No audio: timers still show visually. */ } }
+  });
+  function beep(count = 3) {
+    if (!soundOn || !audio) return;
+    for (let i = 0; i < count; i++) {
+      const osc = audio.createOscillator(), gain = audio.createGain(), t = audio.currentTime + i * 0.35;
+      osc.frequency.value = 880;
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.exponentialRampToValueAtTime(0.25, t + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.25);
+      osc.connect(gain).connect(audio.destination);
+      osc.start(t); osc.stop(t + 0.3);
+    }
+  }
+
+  // Timers use wall-clock time, so they stay right even if the tab sleeps.
+  const fmt = s => { s = Math.max(0, Math.ceil(s)); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); };
+  const timers = [...document.querySelectorAll('.timer')].map(el => {
+    const t = { total: Number(el.dataset.seconds), left: Number(el.dataset.seconds), endAt: 0, running: false };
+    const clock = el.querySelector('.clock'), start = el.querySelector('[data-act=start]'), status = el.querySelector('.tstatus');
+    const paint = () => { clock.textContent = fmt(t.left); };
+    start.addEventListener('click', () => {
+      if (t.running) {
+        t.left = (t.endAt - Date.now()) / 1000; t.running = false;
+        start.textContent = 'Resume'; status.textContent = 'Paused.';
+      } else {
+        if (t.left <= 0) t.left = t.total;
+        t.endAt = Date.now() + t.left * 1000; t.running = true;
+        el.classList.remove('ringing'); start.textContent = 'Pause'; status.textContent = 'Running.';
+      }
+      paint(); syncWake();
+    });
+    el.querySelector('[data-act=reset]').addEventListener('click', () => {
+      t.running = false; t.left = t.total; el.classList.remove('ringing');
+      start.textContent = 'Start'; status.textContent = ''; paint(); syncWake();
+    });
+    t.tick = () => {
+      if (!t.running) return;
+      t.left = (t.endAt - Date.now()) / 1000;
+      if (t.left <= 0) {
+        t.left = 0; t.running = false; el.classList.add('ringing');
+        start.textContent = 'Restart'; status.textContent = 'Time’s up: ' + el.dataset.name + '.';
+        beep(); syncWake();
+      }
+      paint();
+    };
+    return t;
+  });
+  setInterval(() => timers.forEach(t => t.tick()), 250);
+
+  // Keep the screen awake while any timer runs, where the browser allows it.
+  async function syncWake() {
+    const any = timers.some(t => t.running);
+    try {
+      if (any && !wakeLock && 'wakeLock' in navigator) {
+        wakeLock = await navigator.wakeLock.request('screen');
+        wakeLock.addEventListener('release', () => { wakeLock = null; });
+      } else if (!any && wakeLock) { await wakeLock.release(); wakeLock = null; }
+    } catch (_) { /* Not supported here: timers still work. */ }
+  }
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') syncWake(); });
+
+  // Step done toggles
+  document.querySelectorAll('[data-done]').forEach(btn => btn.addEventListener('click', () => {
+    const on = btn.getAttribute('aria-pressed') !== 'true';
+    btn.setAttribute('aria-pressed', String(on));
+    btn.textContent = on ? '✓ Done' : 'Mark done';
+    btn.closest('.step').classList.toggle('done', on);
+  }));
+
+  document.getElementById('clear').addEventListener('click', () => {
+    document.querySelectorAll('.ing input').forEach(box => { box.checked = false; });
+    document.querySelectorAll('[data-done][aria-pressed="true"]').forEach(btn => btn.click());
+  });
+})();
+</script>
+</body>
+</html>

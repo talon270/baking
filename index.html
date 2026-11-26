@@ -55,6 +55,7 @@ h1 em { font-style: normal; background: #1a1410; color: var(--accent-2); padding
 .recipe:active { transform: translate(4px, 4px); box-shadow: 2px 2px 0 var(--line); }
 .tags { display: flex; gap: 6px; }
 .tag { font: 800 .68rem/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; background: var(--ink); color: var(--paper); border-radius: var(--r); padding: 5px 7px; }
+.tag.mw { background: var(--accent-2); color: #1a1410; border: 2px solid var(--line); padding: 3px 6px; }
 .tag.ver { background: var(--accent); color: var(--on-accent); border: 2px solid var(--line); padding: 3px 6px; }
 .r-title { font: 900 1.45rem/1.1 var(--disp); letter-spacing: -.01em; text-transform: uppercase; text-wrap: balance; }
 .r-desc { color: var(--muted); font-weight: 500; text-wrap: pretty; }
@@ -66,13 +67,19 @@ footer { border-top: var(--bd); padding-top: 14px; font: .78rem/1.6 var(--mono);
 <body>
 <div class="wrap">
 <header class="hero">
-  <p class="eyebrow">11 recipes · newest version of each</p>
+  <p class="eyebrow">19 recipes · newest version of each</p>
   <h1>Home <em>baking</em></h1>
-  <p class="lede">Less sweet, with strong coffee that is never bitter. Written for an OTG, an 8 × 8 inch pan and a kitchen scale.</p>
+  <p class="lede">Less sweet, with strong coffee that is never bitter. Home recipes for an OTG, an 8 × 8 inch pan and a kitchen scale, plus microwave recipes for the dorm.</p>
   <div class="bar"><button type="button" class="btn" id="theme">Theme: auto</button></div>
 </header>
 <main>
   <ul class="list">
+    <li><a class="recipe" href="eggless/banoffee-pie/index.html">
+      <span class="tags"><span class="tag">Eggless</span><span class="tag ver">v1</span></span>
+      <span class="r-title">Banoffee Pie</span>
+      <span class="r-desc">No-bake, less sweet banoffee pie in an 8x8 pan, with salted caramel and coffee whipped cream.</span>
+      <span class="r-status">Untested · not made yet</span>
+    </a></li>
     <li><a class="recipe" href="eggless/coffee-brownies/index.html">
       <span class="tags"><span class="tag">Eggless</span><span class="tag ver">v3</span></span>
       <span class="r-title">Eggless Coffee Brownies</span>
@@ -91,6 +98,12 @@ footer { border-top: var(--bd); padding-top: 14px; font: .78rem/1.6 var(--mono);
       <span class="r-desc">Chewy, less sweet eggless coffee chocolate-chunk cookies, baked in an OTG.</span>
       <span class="r-status">Untested · not baked yet</span>
     </a></li>
+    <li><a class="recipe" href="eggless/coffee-pancakes/index.html">
+      <span class="tags"><span class="tag">Eggless</span><span class="tag ver">v1</span></span>
+      <span class="r-title">Eggless Coffee Dahi Pancakes</span>
+      <span class="r-desc">Soft, less sweet eggless coffee pancakes made with dahi, cooked on a tawa.</span>
+      <span class="r-status">Untested · not made yet</span>
+    </a></li>
     <li><a class="recipe" href="eggless/mocha-sponge/index.html">
       <span class="tags"><span class="tag">Eggless</span><span class="tag ver">v1</span></span>
       <span class="r-title">Eggless Mocha Sponge</span>
@@ -102,6 +115,12 @@ footer { border-top: var(--bd); padding-top: 14px; font: .78rem/1.6 var(--mono);
       <span class="r-title">Mocha Truffles</span>
       <span class="r-desc">Less sweet, strong coffee chocolate truffles. No oven, no eggs, no added sugar.</span>
       <span class="r-status">Untested · not baked yet</span>
+    </a></li>
+    <li><a class="recipe" href="eggs/coffee-biscotti/index.html">
+      <span class="tags"><span class="tag">Eggs</span><span class="tag ver">v1</span></span>
+      <span class="r-title">Coffee Biscotti</span>
+      <span class="r-desc">Dry, crisp, less sweet coffee and almond biscotti, baked twice in an OTG.</span>
+      <span class="r-status">Untested · not made yet</span>
     </a></li>
     <li><a class="recipe" href="eggs/coffee-blondies/index.html">
       <span class="tags"><span class="tag">Eggs</span><span class="tag ver">v1</span></span>
@@ -138,6 +157,36 @@ footer { border-top: var(--bd); padding-top: 14px; font: .78rem/1.6 var(--mono);
       <span class="r-title">Mocha Chiffon Cake</span>
       <span class="r-desc">Light, tall, less sweet mocha chiffon cake in an 8x8 pan, baked in an OTG.</span>
       <span class="r-status">Untested · not baked yet</span>
+    </a></li>
+    <li><a class="recipe" href="eggs/victoria-sponge/index.html">
+      <span class="tags"><span class="tag">Eggs</span><span class="tag ver">v1</span></span>
+      <span class="r-title">Victoria Sponge</span>
+      <span class="r-desc">Less sweet Victoria sponge with jam and cream, baked as one deep 8x8 cake and split. Baked in an OTG.</span>
+      <span class="r-status">Untested · not made yet</span>
+    </a></li>
+    <li><a class="recipe" href="eggless/banoffee-jar/index.html">
+      <span class="tags"><span class="tag">Eggless</span><span class="tag mw">Microwave</span><span class="tag ver">v1</span></span>
+      <span class="r-title">Banoffee in a Jar</span>
+      <span class="r-desc">Single-serving banoffee with a microwave salted caramel, banana and coffee dahi. For the dorm, no fridge.</span>
+      <span class="r-status">Untested · not made yet</span>
+    </a></li>
+    <li><a class="recipe" href="eggless/coffee-mug-cake/index.html">
+      <span class="tags"><span class="tag">Eggless</span><span class="tag mw">Microwave</span><span class="tag ver">v1</span></span>
+      <span class="r-title">Coffee Mug Cake</span>
+      <span class="r-desc">Eggless coffee mug cake for one, made in a microwave in about 90 seconds. For the dorm.</span>
+      <span class="r-status">Untested · not made yet</span>
+    </a></li>
+    <li><a class="recipe" href="eggless/dry-mug-brownie/index.html">
+      <span class="tags"><span class="tag">Eggless</span><span class="tag mw">Microwave</span><span class="tag ver">v1</span></span>
+      <span class="r-title">Dry Mug Brownie</span>
+      <span class="r-desc">Eggless, less sweet mug brownie cooked to a dry, firm texture in a microwave. For the dorm.</span>
+      <span class="r-status">Untested · not made yet</span>
+    </a></li>
+    <li><a class="recipe" href="eggless/mocha-pudding/index.html">
+      <span class="tags"><span class="tag">Eggless</span><span class="tag mw">Microwave</span><span class="tag ver">v1</span></span>
+      <span class="r-title">Mocha Pudding</span>
+      <span class="r-desc">Less sweet microwave chocolate-coffee pudding from one small milk pack. For the dorm, no fridge.</span>
+      <span class="r-status">Untested · not made yet</span>
     </a></li>
   </ul>
 </main>
