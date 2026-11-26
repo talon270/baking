@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5e9d0">
+<meta name="description" content="Thick, fluffy eggless Japanese-style pancakes with fruit, banana and whipped cream, cafe style. Cooked covered on a pan. Version 1.">
+<title>Breakfast Pancakes</title>
+<style>
+/* Cream neobrutalist. Hard ink borders, offset shadows, flat colour. System fonts only: opens from file:// with no network.
+   Light and dark. No inner scroll areas: the page is the only scroller. */
+:root {
+  color-scheme: light;
+  --paper: #f5e9d0; --panel: #fffaf0; --tint: #ecdcb8;
+  --ink: #1a1410; --muted: #4f4439;
+  --line: #1a1410;                 /* borders and hard shadows */
+  --accent: #ff9f45; --accent-2: #ffd45c; --on-accent: #1a1410;
+  --ok: #8fd18a;
+  --bd: 3px solid var(--line); --sh: 6px 6px 0 var(--line); --sh-sm: 3px 3px 0 var(--line);
+  --r: 6px;
+  --disp: ui-sans-serif, "Helvetica Neue", "Adwaita Sans", "Segoe UI", Arial, sans-serif;
+  --mono: ui-monospace, "JetBrains Mono", "DejaVu Sans Mono", Consolas, monospace;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #1c1712; --panel: #2a231b; --tint: #3a3025;
+  --ink: #f6ecd6; --muted: #cbbea5;
+  --line: #f0e3c8;
+  --accent: #ff9f45; --accent-2: #ffd45c; --on-accent: #1a1410;
+  --ok: #8fd18a;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #1c1712; --panel: #2a231b; --tint: #3a3025;
+    --ink: #f6ecd6; --muted: #cbbea5;
+    --line: #f0e3c8;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 var(--disp); overflow-wrap: anywhere; }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.wrap { width: min(1000px, 100% - 32px); margin: 0 auto; padding: 32px 0 64px; display: grid; gap: 28px; }
+.eyebrow { font: 800 .74rem/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+/* Header */
+.hero { display: grid; gap: 16px; background: var(--accent-2); color: #1a1410; border: var(--bd); box-shadow: var(--sh); border-radius: var(--r); padding: 24px; }
+.hero .eyebrow { color: #1a1410; }
+h1 { font: 900 clamp(2.2rem, 7vw, 4rem)/1 var(--disp); letter-spacing: -.03em; text-transform: uppercase; }
+h1 em { font-style: normal; background: #1a1410; color: var(--accent-2); padding: 0 .15em; }
+.lede { max-width: 60ch; font-weight: 500; }
+.meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+.meta div { display: grid; background: #fffaf0; color: #1a1410; border: 2px solid #1a1410; border-radius: var(--r); padding: 8px 10px; }
+.meta dt { font: 800 .66rem/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #4f4439; }
+.meta dd { font: 800 1rem/1.3 var(--disp); }
+.status { justify-self: start; font: 800 .72rem/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; background: #1a1410; color: #fffaf0; border-radius: var(--r); padding: 8px 10px; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* Buttons: they press into their shadow */
+.btn { min-height: 44px; padding: 8px 16px; border: var(--bd); border-radius: var(--r); background: var(--panel); color: var(--ink); box-shadow: var(--sh-sm);
+  font: 800 .9rem/1.2 var(--disp); white-space: nowrap; transition: transform 90ms ease-out, box-shadow 90ms ease-out, background-color 90ms ease-out; }
+.hero .btn { border-color: #1a1410; box-shadow: 3px 3px 0 #1a1410; background: #fffaf0; color: #1a1410; }
+.btn:hover { background: var(--tint); }
+.hero .btn:hover { background: #ecdcb8; }
+.btn:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--line); }
+.btn.primary { background: var(--accent); color: var(--on-accent); }
+.hero .btn.primary { background: var(--accent); }
+.btn[aria-pressed="true"] { background: var(--ok); color: #1a1410; }
+.btn.small { min-height: 40px; padding: 6px 12px; font-size: .82rem; }
+
+/* Panels */
+.panel { background: var(--panel); border: var(--bd); box-shadow: var(--sh); border-radius: var(--r); padding: 22px; }
+h2 { font: 900 1.7rem/1.1 var(--disp); letter-spacing: -.02em; text-transform: uppercase; margin-bottom: 12px; }
+h2 .count { font: 800 .8rem/1 var(--mono); letter-spacing: .04em; vertical-align: middle; margin-left: 8px; background: var(--accent); color: var(--on-accent); border: 2px solid var(--line); border-radius: var(--r); padding: 4px 8px; }
+
+/* Ingredients: first block after the header. Groups flow into columns; the page scrolls, never the box. */
+.ing-cols { columns: 2 300px; column-gap: 28px; }
+.grp { break-inside: avoid; margin-bottom: 18px; }
+.group { display: inline-block; font: 800 .72rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; background: var(--ink); color: var(--paper); padding: 5px 8px; border-radius: var(--r); margin-bottom: 4px; }
+.ing { display: grid; grid-template-columns: 26px 7.4em minmax(0, 1fr); gap: 12px; align-items: start; min-height: 44px; padding: 8px 0; border-bottom: 2px dashed var(--muted); cursor: pointer; }
+.ing input { appearance: none; -webkit-appearance: none; width: 26px; height: 26px; margin: 0; border: var(--bd); border-radius: 4px; background: var(--panel); cursor: pointer; display: grid; place-content: center; }
+.ing input:checked { background: var(--accent); }
+.ing input:checked::after { content: ""; width: 12px; height: 6px; border: solid var(--on-accent); border-width: 0 0 3px 3px; transform: translateY(-1px) rotate(-45deg); }
+.amt { font: 800 .9rem/1.3 var(--mono); font-variant-numeric: tabular-nums; }
+.amt .g { display: block; font-weight: 600; font-size: .72rem; color: var(--muted); }
+/* "You need" chips: the amounts for one step, at a glance */
+.need { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.need li { border: 2px solid var(--line); border-radius: var(--r); background: var(--accent-2); color: #1a1410; padding: 4px 10px; font-weight: 700; font-size: .9rem; line-height: 1.35; }
+.need b { font-family: var(--mono); font-weight: 800; }
+.need .g { font: 600 .74rem/1 var(--mono); color: #4f4439; margin-left: 4px; }
+.need-label { font: 800 .7rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: -4px; }
+.was { display: block; font-weight: 600; font-size: .72rem; color: var(--muted); text-decoration: line-through 1px; }
+.name { font-weight: 700; }
+.ing small { display: block; font-weight: 500; color: var(--muted); font-size: .8rem; line-height: 1.4; }
+.ing input:checked ~ .name { text-decoration: line-through; color: var(--muted); }
+
+/* House rules */
+.rules { background: var(--accent); color: #1a1410; border: var(--bd); box-shadow: var(--sh); border-radius: var(--r); padding: 18px 22px; }
+.rules .eyebrow { color: #1a1410; }
+.rules ol { list-style: none; padding: 0; display: grid; gap: 8px; margin-top: 8px; }
+.rules li { display: grid; grid-template-columns: 2.4em 1fr; align-items: baseline; }
+.rules .n { font: 900 1.3rem/1 var(--mono); }
+
+/* Steps */
+.method { display: grid; gap: 16px; }
+.steps { list-style: none; padding: 0; display: grid; gap: 18px; }
+.step { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 0 16px; background: var(--panel); border: var(--bd); box-shadow: var(--sh); border-radius: var(--r); padding: 18px; transition: background-color 120ms ease-out; }
+.num { display: grid; place-items: center; width: 52px; height: 52px; background: var(--accent-2); color: #1a1410; border: var(--bd); border-radius: var(--r); font: 900 1.6rem/1 var(--mono); }
+.step-body { display: grid; gap: 10px; min-width: 0; }
+.step-head { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between; }
+.step h3 { font: 900 1.25rem/1.2 var(--disp); }
+.step.done { background: var(--tint); }
+.step.done .num { background: var(--ok); }
+.step.done h3 { text-decoration: line-through 2px; color: var(--muted); }
+.tag { display: inline-block; font: 800 .68rem/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; background: var(--accent); color: var(--on-accent); border: 2px solid var(--line); border-radius: var(--r); padding: 4px 6px; margin-right: 6px; vertical-align: 2px; }
+.note { background: var(--tint); border: 2px solid var(--line); border-radius: var(--r); padding: 8px 12px; font-weight: 600; font-size: .95rem; max-width: 64ch; }
+.note::before { content: "Note: "; font: 800 .72rem/1 var(--mono); text-transform: uppercase; letter-spacing: .06em; }
+
+/* Timers */
+.timer { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.clock { font: 800 1.4rem/1 var(--mono); font-variant-numeric: tabular-nums; padding: 9px 12px; border: var(--bd); border-radius: var(--r); background: var(--paper); min-width: 6.4ch; text-align: center; }
+.timer.ringing .clock { background: var(--accent); color: var(--on-accent); }
+.tstatus { font: 800 .78rem/1.3 var(--mono); color: var(--muted); }
+
+/* Notes */
+.notes ul { padding-left: 1.2em; display: grid; gap: 8px; }
+.notes li::marker { color: var(--accent); font-weight: 900; }
+.notes h2 + ul + h2 { margin-top: 24px; }
+footer { border-top: var(--bd); padding-top: 14px; font: .78rem/1.6 var(--mono); color: var(--muted); }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+@media (max-width: 520px) {
+  .step { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .num { width: 44px; height: 44px; font-size: 1.3rem; }
+}
+@media print {
+  :root, :root[data-theme="dark"] { --paper: #fff; --panel: #fff; --tint: #eee; --ink: #000; --muted: #333; --line: #000; color-scheme: light; }
+  body { background: #fff; color: #000; font-size: 11.5pt; }
+  .toolbar, .timer, .step-head .btn { display: none !important; }
+  .need li { background: #fff; }
+  .hero, .panel, .rules, .step { box-shadow: none; }
+  .step { break-inside: avoid; }
+  * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+.toolbar a.btn { text-decoration: none; display: inline-flex; align-items: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <p class="eyebrow">Eggless · stove · v1 · 27/11/2026 · first version · cafe style</p>
+  <h1>Breakfast <em>pancakes</em></h1>
+  <p class="lede">Tall, soft, cafe-style pancakes stacked with banana, seasonal fruit and whipped cream. Cooked slowly under a lid so they rise thick and cook through. Less sweet than the cafe: the cream has no sugar, and the maple syrup is up to you.</p>
+  <dl class="meta"><div><dt>Makes</dt><dd>4–5 thick pancakes</dd></div><div><dt>Serves</dt><dd>2</dd></div><div><dt>Cook on</dt><dd>Pan with a lid</dd></div><div><dt>Time</dt><dd>45 min</dd></div><div><dt>Eggs</dt><dd>None</dd></div></dl>
+  <span class="status">Untested · not made yet</span>
+  <div class="toolbar">
+    <a class="btn" href="../../index.html">All recipes</a>
+    <button type="button" class="btn" id="sound" aria-pressed="false">Timer sound: off</button>
+    <button type="button" class="btn" id="theme">Theme: auto</button>
+    <button type="button" class="btn" id="clear">Clear ticks</button>
+    <button type="button" class="btn primary" onclick="window.print()">Print / save PDF</button>
+  </div>
+</header>
+
+<section class="ingredients panel" aria-labelledby="ing-title">
+  <h2 id="ing-title">Ingredients</h2>
+  <div class="ing-cols">
+    <div class="grp">
+      <p class="group">Wet</p>
+      <label class="ing"><input type="checkbox"><span class="amt">80 g</span><span class="name">Plain whole-milk dahi <small>Not hung. Its acid feeds the baking soda</small></span></label>
+      <label class="ing"><input type="checkbox"><span class="amt">150 g</span><span class="name">Whole milk <small>Room temperature</small></span></label>
+      <label class="ing"><input type="checkbox"><span class="amt">25 g</span><span class="name">Unsalted butter, melted <small>Cooled until just warm</small></span></label>
+      <label class="ing"><input type="checkbox"><span class="amt">4 g<span class="g">1 tsp</span></span><span class="name">Vanilla extract</span></label>
+    </div>
+    <div class="grp">
+      <p class="group">Dry</p>
+      <label class="ing"><input type="checkbox"><span class="amt">150 g</span><span class="name">All-purpose flour</span></label>
+      <label class="ing"><input type="checkbox"><span class="amt">10 g</span><span class="name">Cornflour <small>A softer, more tender crumb</small></span></label>
+      <label class="ing"><input type="checkbox"><span class="amt">20 g</span><span class="name">Caster sugar <small>Low: the toppings bring the sweetness</small></span></label>
+      <label class="ing"><input type="checkbox"><span class="amt">8 g<span class="g">2 tsp</span></span><span class="name">Baking powder <small>Fresh. This gives most of the height</small></span></label>
+      <label class="ing"><input type="checkbox"><span class="amt">1.5 g<span class="g">¼ tsp</span></span><span class="name">Baking soda</span></label>
+      <label class="ing"><input type="checkbox"><span class="amt">1.5 g<span class="g">¼ tsp</span></span><span class="name">Salt</span></label>
+    </div>
+    <div class="grp">
+      <p class="group">For the pan</p>
+      <label class="ing"><input type="checkbox"><span class="amt">10 g<span class="g">2 tsp</span></span><span class="name">Butter or ghee <small>For the pan and the rings</small></span></label>
+    </div>
+    <div class="grp">
+      <p class="group">To serve, for 2 plates</p>
+      <label class="ing"><input type="checkbox"><span class="amt">100 g</span><span class="name">Whipping cream, 30% fat or more <small>Cold. No sugar</small></span></label>
+      <label class="ing"><input type="checkbox"><span class="amt">1<span class="g">about 110 g peeled</span></span><span class="name">Ripe banana, sliced</span></label>
+      <label class="ing"><input type="checkbox"><span class="amt">120 g</span><span class="name">Seasonal fruit, cut <small>Strawberries, kiwi, pomegranate, papaya or mango</small></span></label>
+      <label class="ing"><input type="checkbox"><span class="amt">20–40 g<span class="g">1–2 tbsp</span></span><span class="name">Maple syrup <small>Optional. Real maple, not "maple-flavoured" syrup. Or honey</small></span></label>
+    </div>
+  </div>
+</section>
+
+<section class="equipment panel" aria-labelledby="eq-title">
+  <h2 id="eq-title">Equipment</h2>
+  <div class="ing-cols">
+    <div class="grp">
+      <p class="group">Mix</p>
+      <label class="ing"><input type="checkbox"><span class="amt">1</span><span class="name">Kitchen scale <small>Tare with the bowl on</small></span></label>
+      <label class="ing"><input type="checkbox"><span class="amt">2</span><span class="name">Mixing bowls <small>Large for the dry bowl, medium for the wet</small></span></label>
+      <label class="ing"><input type="checkbox"><span class="amt">1</span><span class="name">Balloon whisk</span></label>
+      <label class="ing"><input type="checkbox"><span class="amt">1</span><span class="name">Silicone spatula</span></label>
+    </div>
+    <div class="grp">
+      <p class="group">Cook</p>
+      <label class="ing"><input type="checkbox"><span class="amt">1</span><span class="name">Non-stick pan with a lid <small>The lid is essential: steam cooks the thick middle</small></span></label>
+      <label class="ing"><input type="checkbox"><span class="amt">2–4</span><span class="name">Metal rings, about 9 cm wide and 4 cm tall <small>Optional, for straight tall sides. Egg rings, cookie cutters, or a clean tin with both ends cut off</small></span></label>
+      <label class="ing"><input type="checkbox"><span class="amt">1</span><span class="name">Ladle or large spoon <small>About 90 g batter per pancake</small></span></label>
+      <label class="ing"><input type="checkbox"><span class="amt">1</span><span class="name">Wide flat spatula <small>To flip without denting</small></span></label>
+      <label class="ing"><input type="checkbox"><span class="amt">1</span><span class="name">Whisk and a cold bowl <small>For the cream</small></span></label>
+    </div>
+  </div>
+</section>
+
+<main class="method">
+    <section class="rules" aria-labelledby="rules-title">
+      <p class="eyebrow" id="rules-title">House rules</p>
+      <ol>
+        <li><span class="n">i.</span><span><b>Wet into dry.</b> Pour the wet mix into the dry bowl, never the dry into the wet.</span></li>
+        <li><span class="n">ii.</span><span><b>Stir clockwise.</b> Always clockwise.</span></li>
+      </ol>
+    </section>
+
+    <h2>Method</h2>
+    <p class="note">Low heat and a lid are the whole trick. A thick eggless pancake needs steam to cook its middle before the outside browns.</p>
+    <ol class="steps">
+
+      <li class="step">
+        <span class="num" aria-hidden="true">1</span>
+        <div class="step-body">
+          <div class="step-head"><h3>Make the wet mix</h3><button type="button" class="btn small" data-done aria-pressed="false">Mark done</button></div>
+          <p class="need-label">You need</p><ul class="need"><li><b>80 g</b> Dahi</li><li><b>150 g</b> Milk</li><li><b>25 g</b> Butter, melted</li><li><b>4 g</b> Vanilla<span class="g">1 tsp</span></li></ul>
+          <p>Whisk the dahi until smooth. Whisk in the milk and vanilla, then the melted butter.</p>
+        </div>
+      </li>
+      <li class="step">
+        <span class="num" aria-hidden="true">2</span>
+        <div class="step-body">
+          <div class="step-head"><h3>Make the dry bowl</h3><button type="button" class="btn small" data-done aria-pressed="false">Mark done</button></div>
+          <p class="need-label">You need</p><ul class="need"><li><b>150 g</b> All-purpose flour</li><li><b>10 g</b> Cornflour</li><li><b>20 g</b> Caster sugar</li><li><b>8 g</b> Baking powder<span class="g">2 tsp</span></li><li><b>1.5 g</b> Baking soda<span class="g">¼ tsp</span></li><li><b>1.5 g</b> Salt<span class="g">¼ tsp</span></li></ul>
+          <p>In the large bowl, whisk the flour, cornflour, sugar, baking powder, baking soda and salt. Make a well in the centre.</p>
+        </div>
+      </li>
+      <li class="step">
+        <span class="num" aria-hidden="true">3</span>
+        <div class="step-body">
+          <div class="step-head"><h3>Wet into dry, stirred clockwise</h3><button type="button" class="btn small" data-done aria-pressed="false">Mark done</button></div>
+          <p><span class="tag">Rule i</span>Pour the wet mix into the well. <span class="tag">Rule ii</span>Stir clockwise until just mixed. A few small lumps are fine.</p>
+          <p>Rest 10 minutes. The batter turns thick, puffy and full of bubbles. Do not stir it again.</p>
+          <p class="note">The batter should be thick: it mounds on the spoon and spreads slowly. If it pours like cream, the pancakes will be thin.</p>
+          <div class="timer" data-seconds="600" data-name="batter rest"><span class="clock">10:00</span><button type="button" class="btn small" data-act="start">Start</button><button type="button" class="btn small" data-act="reset">Reset</button><span class="tstatus" role="status"></span></div>
+        </div>
+      </li>
+      <li class="step">
+        <span class="num" aria-hidden="true">4</span>
+        <div class="step-body">
+          <div class="step-head"><h3>Whip the cream while the batter rests</h3><button type="button" class="btn small" data-done aria-pressed="false">Mark done</button></div>
+          <p class="need-label">You need</p><ul class="need"><li><b>100 g</b> Whipping cream</li></ul>
+          <p>Whisk the cold cream to soft peaks: the peaks hold but the tips fold over. Keep it cool.</p>
+        </div>
+      </li>
+      <li class="step">
+        <span class="num" aria-hidden="true">5</span>
+        <div class="step-body">
+          <div class="step-head"><h3>Cook slowly under the lid</h3><button type="button" class="btn small" data-done aria-pressed="false">Mark done</button></div>
+          <p class="need-label">You need</p><ul class="need"><li><b>10 g</b> Butter or ghee<span class="g">2 tsp</span></li></ul>
+          <p>Heat the pan on the lowest heat for 3 minutes. Grease the pan and the insides of the rings. Set the rings in the pan.</p>
+          <p>Spoon about 90 g batter into each ring, about two-thirds full. Without rings, spoon it in a tall mound. Cover with the lid.</p>
+          <p>Cook 6–7 minutes, until the top looks set at the edges, bubbles have opened, and the base is golden.</p>
+          <div class="timer" data-seconds="390" data-name="first side"><span class="clock">06:30</span><button type="button" class="btn small" data-act="start">Start</button><button type="button" class="btn small" data-act="reset">Reset</button><span class="tstatus" role="status"></span></div>
+          <p>Flip each pancake, ring and all, with the spatula. Cover and cook 3–4 minutes more. Run a knife round the ring to release it.</p>
+          <div class="timer" data-seconds="210" data-name="second side"><span class="clock">03:30</span><button type="button" class="btn small" data-act="start">Start</button><button type="button" class="btn small" data-act="reset">Reset</button><span class="tstatus" role="status"></span></div>
+          <p class="note">If the base browns before 5 minutes, the heat is too high. Turn it lower for the next batch. Press the centre: it should spring back, not feel wet.</p>
+        </div>
+      </li>
+      <li class="step">
+        <span class="num" aria-hidden="true">6</span>
+        <div class="step-body">
+          <div class="step-head"><h3>Stack and serve</h3><button type="button" class="btn small" data-done aria-pressed="false">Mark done</button></div>
+          <p class="need-label">You need</p><ul class="need"><li><b>1</b> Banana<span class="g">about 110 g peeled</span></li><li><b>120 g</b> Seasonal fruit</li><li><b>20–40 g</b> Maple syrup<span class="g">1–2 tbsp</span></li></ul>
+          <p>Stack 2 pancakes on each plate. Add the banana slices and fruit, a big spoon of whipped cream, and a little maple syrup, if you want it. Serve straight away.</p>
+        </div>
+      </li>
+    </ol>
+
+    <section class="notes panel" aria-labelledby="why-title">
+      <h2 id="why-title">First version: built for your taste</h2>
+      <ul>
+        <li><b>Cafe style:</b> built from the menu description of the Breakfast Pancakes at Third Wave Coffee: Japanese-style fluffy pancakes with seasonal fruit, banana, whipped cream and maple syrup. Third Wave publishes no recipe, so this is a reconstruction, not their recipe.</li>
+        <li><b>No eggs:</b> their menu lists only wheat and milk as allergens, so theirs is likely eggless too. Dahi, baking soda and a double dose of baking powder give the lift; the lid gives the height.</li>
+        <li><b>Less sweet:</b> 20 g sugar in the batter, no sugar in the cream, and maple syrup optional. The cafe plate is about 533 kcal and much sweeter.</li>
+      </ul>
+    </section>
+
+    <section class="notes panel" aria-labelledby="notes-title">
+      <h2 id="notes-title">Notes</h2>
+      <ul>
+        <li><b>Raw in the middle:</b> lower heat and longer under the lid, or use less batter per pancake.</li>
+        <li><b>Flat:</b> the baking powder was old, or the batter was stirred after the rest.</li>
+        <li><b>Dense or gummy:</b> the batter was too thick. Add 15 g milk next time.</li>
+        <li><b>Coffee version:</b> see the coffee dahi pancakes card.</li>
+        <li><b>Storage:</b> best fresh. Cooked pancakes keep 2 days in the fridge; warm them covered on a low pan.</li>
+      </ul>
+    </section>
+</main>
+
+<footer>v1: written 27/11/2026 from PREFERENCES.md. All quantities untested. Not made yet. After making it, record the result in PREFERENCES.md and LOG.md.</footer>
+</div>
+
+<script>
+(() => {
+  'use strict';
+  let soundOn = false, audio = null, wakeLock = null;
+
+  // Theme: auto follows the system; the button cycles auto, light, dark. Storage may be blocked, so it is optional.
+  const themeBtn = document.getElementById('theme'), root = document.documentElement, modes = ['auto', 'light', 'dark'];
+  let mode = 'auto';
+  try { mode = modes.includes(localStorage.getItem('theme')) ? localStorage.getItem('theme') : 'auto'; } catch (_) { /* no storage */ }
+  const applyTheme = () => {
+    if (mode === 'auto') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', mode);
+    themeBtn.textContent = 'Theme: ' + mode;
+  };
+  themeBtn.addEventListener('click', () => {
+    mode = modes[(modes.indexOf(mode) + 1) % 3]; applyTheme();
+    try { localStorage.setItem('theme', mode); } catch (_) { /* no storage */ }
+  });
+  applyTheme();
+
+  // Sound starts off; turning it on plays one beep so you know it works.
+  const soundBtn = document.getElementById('sound');
+  soundBtn.addEventListener('click', () => {
+    soundOn = !soundOn;
+    soundBtn.setAttribute('aria-pressed', String(soundOn));
+    soundBtn.textContent = soundOn ? 'Timer sound: on' : 'Timer sound: off';
+    if (soundOn) { try { audio = audio || new AudioContext(); audio.resume(); beep(1); } catch (_) { /* No audio: timers still show visually. */ } }
+  });
+  function beep(count = 3) {
+    if (!soundOn || !audio) return;
+    for (let i = 0; i < count; i++) {
+      const osc = audio.createOscillator(), gain = audio.createGain(), t = audio.currentTime + i * 0.35;
+      osc.frequency.value = 880;
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.exponentialRampToValueAtTime(0.25, t + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.25);
+      osc.connect(gain).connect(audio.destination);
+      osc.start(t); osc.stop(t + 0.3);
+    }
+  }
+
+  // Timers use wall-clock time, so they stay right even if the tab sleeps.
+  const fmt = s => { s = Math.max(0, Math.ceil(s)); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); };
+  const timers = [...document.querySelectorAll('.timer')].map(el => {
+    const t = { total: Number(el.dataset.seconds), left: Number(el.dataset.seconds), endAt: 0, running: false };
+    const clock = el.querySelector('.clock'), start = el.querySelector('[data-act=start]'), status = el.querySelector('.tstatus');
+    const paint = () => { clock.textContent = fmt(t.left); };
+    start.addEventListener('click', () => {
+      if (t.running) {
+        t.left = (t.endAt - Date.now()) / 1000; t.running = false;
+        start.textContent = 'Resume'; status.textContent = 'Paused.';
+      } else {
+        if (t.left <= 0) t.left = t.total;
+        t.endAt = Date.now() + t.left * 1000; t.running = true;
+        el.classList.remove('ringing'); start.textContent = 'Pause'; status.textContent = 'Running.';
+      }
+      paint(); syncWake();
+    });
+    el.querySelector('[data-act=reset]').addEventListener('click', () => {
+      t.running = false; t.left = t.total; el.classList.remove('ringing');
+      start.textContent = 'Start'; status.textContent = ''; paint(); syncWake();
+    });
+    t.tick = () => {
+      if (!t.running) return;
+      t.left = (t.endAt - Date.now()) / 1000;
+      if (t.left <= 0) {
+        t.left = 0; t.running = false; el.classList.add('ringing');
+        start.textContent = 'Restart'; status.textContent = 'Time’s up: ' + el.dataset.name + '.';
+        beep(); syncWake();
+      }
+      paint();
+    };
+    return t;
+  });
+  setInterval(() => timers.forEach(t => t.tick()), 250);
+
+  // Keep the screen awake while any timer runs, where the browser allows it.
+  async function syncWake() {
+    const any = timers.some(t => t.running);
+    try {
+      if (any && !wakeLock && 'wakeLock' in navigator) {
+        wakeLock = await navigator.wakeLock.request('screen');
+        wakeLock.addEventListener('release', () => { wakeLock = null; });
+      } else if (!any && wakeLock) { await wakeLock.release(); wakeLock = null; }
+    } catch (_) { /* Not supported here: timers still work. */ }
+  }
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') syncWake(); });
+
+  // Step done toggles
+  document.querySelectorAll('[data-done]').forEach(btn => btn.addEventListener('click', () => {
+    const on = btn.getAttribute('aria-pressed') !== 'true';
+    btn.setAttribute('aria-pressed', String(on));
+    btn.textContent = on ? '✓ Done' : 'Mark done';
+    btn.closest('.step').classList.toggle('done', on);
+  }));
+
+  document.getElementById('clear').addEventListener('click', () => {
+    document.querySelectorAll('.ing input').forEach(box => { box.checked = false; });
+    document.querySelectorAll('[data-done][aria-pressed="true"]').forEach(btn => btn.click());
+  });
+})();
+</script>
+</body>
+</html>
