@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5e9d0">
+<meta name="description" content="Home baking recipes, less sweet, with strong coffee. Baked in an OTG.">
+<title>Baking</title>
+<style>
+/* Same cream neobrutalist tokens as the recipe cards. System fonts only. Light and dark. The page is the only scroller. */
+:root {
+  color-scheme: light;
+  --paper: #f5e9d0; --panel: #fffaf0; --tint: #ecdcb8;
+  --ink: #1a1410; --muted: #4f4439; --line: #1a1410;
+  --accent: #ff9f45; --accent-2: #ffd45c; --on-accent: #1a1410;
+  --bd: 3px solid var(--line); --sh: 6px 6px 0 var(--line);
+  --r: 6px;
+  --disp: ui-sans-serif, "Helvetica Neue", "Adwaita Sans", "Segoe UI", Arial, sans-serif;
+  --mono: ui-monospace, "JetBrains Mono", "DejaVu Sans Mono", Consolas, monospace;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #1c1712; --panel: #2a231b; --tint: #3a3025;
+  --ink: #f6ecd6; --muted: #cbbea5; --line: #f0e3c8;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #1c1712; --panel: #2a231b; --tint: #3a3025;
+    --ink: #f6ecd6; --muted: #cbbea5; --line: #f0e3c8;
+  }
+}
+@supports (corner-shape: squircle) { :root { --r: 10px; } * { corner-shape: squircle; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 var(--disp); overflow-wrap: anywhere; }
+h1, p, ul { margin: 0; }
+h1 { text-wrap: balance; }
+p { text-wrap: pretty; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.wrap { width: min(1000px, 100% - 32px); margin: 0 auto; padding: 32px 0 64px; display: grid; gap: 28px; }
+.hero { display: grid; gap: 14px; background: var(--accent-2); color: #1a1410; border: var(--bd); box-shadow: var(--sh); border-radius: var(--r); padding: 24px; }
+.eyebrow { font: 800 .74rem/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+h1 { font: 900 clamp(2.4rem, 9vw, 4.6rem)/1 var(--disp); letter-spacing: -.03em; text-transform: uppercase; }
+h1 em { font-style: normal; background: #1a1410; color: var(--accent-2); padding: 0 .15em; }
+.lede { max-width: 60ch; font-weight: 500; }
+.bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+.btn { min-height: 44px; padding: 8px 16px; border: 3px solid #1a1410; border-radius: var(--r); background: #fffaf0; color: #1a1410; box-shadow: 3px 3px 0 #1a1410;
+  font: 800 .9rem/1.2 var(--disp); cursor: pointer; transition: transform 90ms ease-out, box-shadow 90ms ease-out; }
+.btn:active { transform: translate(3px, 3px); box-shadow: 0 0 0 #1a1410; }
+.list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 22px; }
+.recipe { display: grid; align-content: start; gap: 10px; height: 100%; padding: 20px; color: var(--ink); text-decoration: none;
+  background: var(--panel); border: var(--bd); box-shadow: var(--sh); border-radius: var(--r);
+  transition: transform 120ms ease-out, box-shadow 120ms ease-out, background-color 120ms ease-out; }
+.recipe:hover { background: var(--tint); transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--line); }
+.recipe:active { transform: translate(4px, 4px); box-shadow: 2px 2px 0 var(--line); }
+.tags { display: flex; gap: 6px; }
+.tag { font: 800 .68rem/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; background: var(--ink); color: var(--paper); border-radius: var(--r); padding: 5px 7px; }
+.tag.ver { background: var(--accent); color: var(--on-accent); border: 2px solid var(--line); padding: 3px 6px; }
+.r-title { font: 900 1.45rem/1.1 var(--disp); letter-spacing: -.01em; text-transform: uppercase; text-wrap: balance; }
+.r-desc { color: var(--muted); font-weight: 500; text-wrap: pretty; }
+.r-status { justify-self: start; font: 800 .7rem/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; border: 2px solid var(--line); border-radius: var(--r); padding: 6px 8px; }
+footer { border-top: var(--bd); padding-top: 14px; font: .78rem/1.6 var(--mono); color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } .recipe:hover { transform: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <p class="eyebrow">11 recipes · newest version of each</p>
+  <h1>Home <em>baking</em></h1>
+  <p class="lede">Less sweet, with strong coffee that is never bitter. Written for an OTG, an 8 × 8 inch pan and a kitchen scale.</p>
+  <div class="bar"><button type="button" class="btn" id="theme">Theme: auto</button></div>
+</header>
+<main>
+  <ul class="list">
+    <li><a class="recipe" href="eggless/coffee-brownies/index.html">
+      <span class="tags"><span class="tag">Eggless</span><span class="tag ver">v3</span></span>
+      <span class="r-title">Eggless Coffee Brownies</span>
+      <span class="r-desc">Dry, crisp-edged, less sweet eggless coffee brownies for an 8x8 pan, baked in an OTG.</span>
+      <span class="r-status">Untested · not baked yet</span>
+    </a></li>
+    <li><a class="recipe" href="eggless/coffee-blondies/index.html">
+      <span class="tags"><span class="tag">Eggless</span><span class="tag ver">v1</span></span>
+      <span class="r-title">Eggless Coffee Blondies</span>
+      <span class="r-desc">Dense, fudgy, less sweet eggless brown-butter coffee blondies for an 8x8 pan, baked in an OTG.</span>
+      <span class="r-status">Untested · not baked yet</span>
+    </a></li>
+    <li><a class="recipe" href="eggless/coffee-cookies/index.html">
+      <span class="tags"><span class="tag">Eggless</span><span class="tag ver">v1</span></span>
+      <span class="r-title">Eggless Coffee Cookies</span>
+      <span class="r-desc">Chewy, less sweet eggless coffee chocolate-chunk cookies, baked in an OTG.</span>
+      <span class="r-status">Untested · not baked yet</span>
+    </a></li>
+    <li><a class="recipe" href="eggless/mocha-sponge/index.html">
+      <span class="tags"><span class="tag">Eggless</span><span class="tag ver">v1</span></span>
+      <span class="r-title">Eggless Mocha Sponge</span>
+      <span class="r-desc">Soft, less sweet eggless mocha sponge for an 8x8 pan. No eggs, no dahi. Milk, vinegar and baking soda give the rise.</span>
+      <span class="r-status">Untested · not baked yet</span>
+    </a></li>
+    <li><a class="recipe" href="eggless/mocha-truffles/index.html">
+      <span class="tags"><span class="tag">Eggless</span><span class="tag ver">v1</span></span>
+      <span class="r-title">Mocha Truffles</span>
+      <span class="r-desc">Less sweet, strong coffee chocolate truffles. No oven, no eggs, no added sugar.</span>
+      <span class="r-status">Untested · not baked yet</span>
+    </a></li>
+    <li><a class="recipe" href="eggs/coffee-blondies/index.html">
+      <span class="tags"><span class="tag">Eggs</span><span class="tag ver">v1</span></span>
+      <span class="r-title">Coffee Blondies</span>
+      <span class="r-desc">Dense, fudgy, less sweet brown-butter coffee blondies with eggs for an 8x8 pan.</span>
+      <span class="r-status">Untested · not baked yet</span>
+    </a></li>
+    <li><a class="recipe" href="eggs/coffee-brownies/index.html">
+      <span class="tags"><span class="tag">Eggs</span><span class="tag ver">v1</span></span>
+      <span class="r-title">Coffee Brownies</span>
+      <span class="r-desc">Fudgy, less sweet coffee brownies with eggs for an 8x8 pan, baked in an OTG.</span>
+      <span class="r-status">Untested · not baked yet</span>
+    </a></li>
+    <li><a class="recipe" href="eggs/coffee-cookies/index.html">
+      <span class="tags"><span class="tag">Eggs</span><span class="tag ver">v1</span></span>
+      <span class="r-title">Coffee Cookies</span>
+      <span class="r-desc">Chewy, less sweet coffee chocolate-chunk cookies with an egg, baked in an OTG.</span>
+      <span class="r-status">Untested · not baked yet</span>
+    </a></li>
+    <li><a class="recipe" href="eggs/coffee-genoise/index.html">
+      <span class="tags"><span class="tag">Eggs</span><span class="tag ver">v1</span></span>
+      <span class="r-title">Coffee Genoise</span>
+      <span class="r-desc">Light coffee genoise soaked in coffee syrup, with a thin chocolate glaze, in an 8x8 pan.</span>
+      <span class="r-status">Untested · not baked yet</span>
+    </a></li>
+    <li><a class="recipe" href="eggs/coffee-walnut-sponge/index.html">
+      <span class="tags"><span class="tag">Eggs</span><span class="tag ver">v1</span></span>
+      <span class="r-title">Coffee Walnut Sponge</span>
+      <span class="r-desc">Less sweet coffee and walnut sponge in an 8x8 pan, split and filled with coffee buttercream.</span>
+      <span class="r-status">Untested · not baked yet</span>
+    </a></li>
+    <li><a class="recipe" href="eggs/mocha-chiffon/index.html">
+      <span class="tags"><span class="tag">Eggs</span><span class="tag ver">v1</span></span>
+      <span class="r-title">Mocha Chiffon Cake</span>
+      <span class="r-desc">Light, tall, less sweet mocha chiffon cake in an 8x8 pan, baked in an OTG.</span>
+      <span class="r-status">Untested · not baked yet</span>
+    </a></li>
+  </ul>
+</main>
+<footer>Each card has tick boxes, step timers and a print button.</footer>
+</div>
+<script>
+(() => {
+  // Same theme key as the recipe cards, so the choice carries over.
+  const btn = document.getElementById('theme'), root = document.documentElement, modes = ['auto', 'light', 'dark'];
+  let mode = 'auto';
+  try { mode = modes.includes(localStorage.getItem('theme')) ? localStorage.getItem('theme') : 'auto'; } catch (_) {}
+  const apply = () => { if (mode === 'auto') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', mode); btn.textContent = 'Theme: ' + mode; };
+  btn.addEventListener('click', () => { mode = modes[(modes.indexOf(mode) + 1) % 3]; apply(); try { localStorage.setItem('theme', mode); } catch (_) {} });
+  apply();
+})();
+</script>
+</body>
+</html>
